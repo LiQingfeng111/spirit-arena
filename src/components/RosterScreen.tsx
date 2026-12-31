@@ -6,7 +6,7 @@ import {
 } from '../engine/progression'
 import { useGame } from '../store/gameStore'
 import type { Owned, Resources } from '../types'
-import { CreatureCard, Modal, Stars } from './common'
+import { CreatureCard, Modal, ResIcon, Stars } from './common'
 
 function Detail({ id, onClose }: { id: string; onClose: () => void }) {
   const data = useGame(s => s.data)
@@ -59,18 +59,18 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
           </div>
           {tab === 'grow' && <div>
             <div className="list-row">
-              <div><b>等级提升</b><div className="muted">Lv.{o.level} / {maxLevel(o.breakthrough)} · 🪙{lvCost?.gold} ✨{lvCost?.expPotion}</div></div>
+              <div><b>等级提升</b><div className="muted row" style={{ gap: 4 }}>Lv.{o.level} / {maxLevel(o.breakthrough)} · <ResIcon k="gold" size={11} />{lvCost?.gold} <ResIcon k="expPotion" size={11} />{lvCost?.expPotion}</div></div>
               <div className="row">
                 <button className="btn sm" disabled={o.level >= maxLevel(o.breakthrough) || !canPay(lvCost || {})} onClick={() => levelUp(id, 1)}>+1</button>
                 <button className="btn sm gold" disabled={o.level >= maxLevel(o.breakthrough) || !canPay(lvCost || {})} onClick={() => levelUp(id, 10)}>+10</button>
               </div>
             </div>
             <div className="list-row">
-              <div><b>魂力突破</b><div className="muted">第 {o.breakthrough + 1} 阶 · 🪙{btCost?.gold} 🔮{btCost?.soulCoin} · 碎片 10</div></div>
+              <div><b>魂力突破</b><div className="muted row" style={{ gap: 4 }}>第 {o.breakthrough + 1} 阶 · <ResIcon k="gold" size={11} />{btCost?.gold} <ResIcon k="soulCoin" size={11} />{btCost?.soulCoin} · 碎片 10</div></div>
               <button className="btn sm gold" disabled={!canBreak || !canPay(btCost || {}) || o.shards < 10} onClick={() => breakthrough(id)}>{o.breakthrough >= 4 ? '已满' : '突破'}</button>
             </div>
             <div className="list-row">
-              <div><b>升星</b><div className="muted">{o.star >= maxStar(c.rarity) ? `已达最高 ${o.star}★` : `${o.star}★ → ${o.star + 1}★ · 需要碎片 ${starUpShards(o)}（现有 ${o.shards}）`}</div></div>
+              <div><b>升星</b><div className="muted row" style={{ gap: 4 }}>{o.star >= maxStar(c.rarity) ? <>已达最高 <Stars n={o.star} max={maxStar(c.rarity)} /></> : <><Stars n={o.star} max={maxStar(c.rarity)} /> → <Stars n={o.star + 1} max={maxStar(c.rarity)} /> · 需要碎片 {starUpShards(o)}（现有 {o.shards}）</>}</div></div>
               <button className="btn sm gold" disabled={o.star >= maxStar(c.rarity) || o.shards < starUpShards(o)} onClick={() => starUp(id)}>{o.star >= maxStar(c.rarity) ? '已满星' : '升星'}</button>
             </div>
           </div>}
@@ -81,7 +81,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
                 <div className="panel2" key={i}>
                   <div className="between"><b style={{ fontSize: 12 }}>{RING_NAMES[i]}魂环</b><span className="tag" style={{ color: RARITY_COLOR[lv >= 8 ? 'UR' : lv >= 5 ? 'SSR' : 'SR'] }}>+{lv}</span></div>
                   <div className="muted">生命 +{lv * (70 + i * 28)} · 攻击 +{lv * (14 + i * 6)}</div>
-                  <button className="btn sm block" style={{ marginTop: 6 }} disabled={lv >= 10 || !canPay(cost)} onClick={() => ringUp(id, i)}>{lv >= 10 ? '满级' : `🪙${cost.gold} 💍${cost.ringStone}`}</button>
+                  <button className="btn sm block row" style={{ marginTop: 6, justifyContent: 'center', gap: 4 }} disabled={lv >= 10 || !canPay(cost)} onClick={() => ringUp(id, i)}>{lv >= 10 ? '满级' : <><ResIcon k="gold" size={11} />{cost.gold} <ResIcon k="ringStone" size={11} />{cost.ringStone}</>}</button>
                 </div>
               )
             })}
@@ -93,7 +93,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
                 <div className="panel2" key={i}>
                   <div className="between"><b style={{ fontSize: 12 }}>{BONE_NAMES[i]}</b><span className="tag" style={{ color: RARITY_COLOR[lv >= 8 ? 'UR' : 'SSR'] }}>+{lv}</span></div>
                   <div className="muted">攻击 +{lv * (12 + i * 3)} · 防御 +{lv * (9 + i * 2)}</div>
-                  <button className="btn sm block" style={{ marginTop: 6 }} disabled={lv >= 10 || !canPay(cost)} onClick={() => boneUp(id, i)}>{lv >= 10 ? '满级' : `🪙${cost.gold} 🦴${cost.boneStone}`}</button>
+                  <button className="btn sm block row" style={{ marginTop: 6, justifyContent: 'center', gap: 4 }} disabled={lv >= 10 || !canPay(cost)} onClick={() => boneUp(id, i)}>{lv >= 10 ? '满级' : <><ResIcon k="gold" size={11} />{cost.gold} <ResIcon k="boneStone" size={11} />{cost.boneStone}</>}</button>
                 </div>
               )
             })}
@@ -105,7 +105,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
               return (
                 <div className="list-row" key={i}>
                   <div><b>{name}</b><div className="muted">Lv.{lv}/5 · {['普攻', '魂技', '武魂真身'][i]}</div></div>
-                  <button className="btn sm" disabled={lv >= 5 || !canPay(cost)} onClick={() => skillUp(id, i)}>{lv >= 5 ? '满级' : `🪙${cost.gold} 🔮${cost.soulCoin}`}</button>
+                  <button className="btn sm row" disabled={lv >= 5 || !canPay(cost)} onClick={() => skillUp(id, i)}>{lv >= 5 ? '满级' : <><ResIcon k="gold" size={11} />{cost.gold} <ResIcon k="soulCoin" size={11} />{cost.soulCoin}</>}</button>
                 </div>
               )
             })}

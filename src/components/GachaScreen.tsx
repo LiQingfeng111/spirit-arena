@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import { BY_ID, UP_BANNER } from '../data/content'
 import { playSfx } from '../engine/audio'
 import { useGame } from '../store/gameStore'
-import { CreatureCard, Modal, RarityTag } from './common'
+import { Icon } from './Icons'
+import { ResIcon, Modal, RarityTag } from './common'
 
 export function GachaScreen() {
   const data = useGame(s => s.data)
@@ -23,8 +24,8 @@ export function GachaScreen() {
     <div>
       <div className="section-title">魂契召唤 <span className="sub">50 抽必得 SSR 以上</span></div>
       <div className="tabs">
-        <button className={`tab ${pool === 'advanced' ? 'active' : ''}`} onClick={() => setPool('advanced')}>🌟 限定 UP 池</button>
-        <button className={`tab ${pool === 'normal' ? 'active' : ''}`} onClick={() => setPool('normal')}>🎟️ 常驻召唤</button>
+        <button className={`tab ${pool === 'advanced' ? 'active' : ''}`} onClick={() => setPool('advanced')}><Icon name="sparkle" size={12} /> 限定 UP 池</button>
+        <button className={`tab ${pool === 'normal' ? 'active' : ''}`} onClick={() => setPool('normal')}><Icon name="ticket" size={12} /> 常驻召唤</button>
       </div>
       <div className="gacha-stage">
         <div className="glow" />
@@ -45,10 +46,10 @@ export function GachaScreen() {
         <div className="progress-track"><div className="progress-fill" style={{ width: `${Math.min(100, data.pity[pool] / 50 * 100)}%` }} /></div>
         <div className="grid2" style={{ marginTop: 10 }}>
           <button className="btn" disabled={data.resources.diamond < price && data.resources[ticketKey] < 1} onClick={() => doSummon(1)}>
-            召唤 1 次<div className="muted" style={{ color: '#e9d5ff' }}>{data.resources[ticketKey] > 0 ? `🎟️×1（${data.resources[ticketKey]}）` : `💎${price}`}</div>
+            召唤 1 次<div className="muted row" style={{ justifyContent: 'center', color: '#e9d5ff', marginTop: 2 }}>{data.resources[ticketKey] > 0 ? <><ResIcon k={ticketKey} size={11} />×1（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price}</>}</div>
           </button>
           <button className="btn gold" disabled={data.resources.diamond < price * 10 && data.resources[ticketKey] < 10} onClick={() => doSummon(10)}>
-            十连召唤<div className="muted" style={{ color: '#78350f' }}>{data.resources[ticketKey] >= 10 ? `🎟️×10（${data.resources[ticketKey]}）` : `💎${price * 10}`}</div>
+            十连召唤<div className="muted row" style={{ justifyContent: 'center', color: '#78350f', marginTop: 2 }}>{data.resources[ticketKey] >= 10 ? <><ResIcon k={ticketKey} size={11} />×10（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price * 10}</>}</div>
           </button>
         </div>
       </div>
@@ -66,7 +67,7 @@ export function GachaScreen() {
               <RarityTag rarity={BY_ID[r.id].rarity} />
               <img src={BY_ID[r.id].art} alt="" />
               <div style={{ fontSize: 12, fontWeight: 700 }}>{BY_ID[r.id].name}</div>
-              <div className="muted">{r.isNew ? '✨ 新获得' : `碎片 +${r.shards}`}</div>
+              <div className="muted row" style={{ justifyContent: 'center', gap: 2 }}>{r.isNew ? <><Icon name="sparkle" size={10} style={{ color: '#fbbf24' }} />新获得</> : `碎片 +${r.shards}`}</div>
             </div>
           ))}
         </div>

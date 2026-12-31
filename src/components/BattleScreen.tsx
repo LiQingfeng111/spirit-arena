@@ -4,7 +4,17 @@ import { canUseSkill, skillCost } from '../engine/battle'
 import { playSfx, startBgm } from '../engine/audio'
 import { useGame } from '../store/gameStore'
 import type { BattleUnit } from '../types'
+import { Icon, type IconName } from './Icons'
 import { RewardChips } from './common'
+
+const BUFF_ICON: Record<string, IconName> = {
+  stun: 'sparkle', burn: 'flame', poison: 'skull', slow: 'snow',
+  atkUp: 'arrowUp', defUp: 'shield', spdUp: 'bolt', armorBreak: 'crack', defDown: 'arrowDown',
+}
+const BUFF_COLOR: Record<string, string> = {
+  stun: '#facc15', burn: '#f87171', poison: '#4ade80', slow: '#67e8f9',
+  atkUp: '#fb923c', defUp: '#60a5fa', spdUp: '#facc15', armorBreak: '#f87171', defDown: '#a78bfa',
+}
 
 function UnitTile({ u, active, targetable, hit, onSelect, floats }: {
   u: BattleUnit; active: boolean; targetable: boolean; hit?: boolean; onSelect?: () => void; floats: { text: string; kind: string; seq: number }[]
@@ -12,12 +22,11 @@ function UnitTile({ u, active, targetable, hit, onSelect, floats }: {
   const hpPct = Math.max(0, Math.round(u.hp / u.maxHp * 100))
   const enPct = Math.round(u.energy)
   const buffs = Object.entries(u.buffs).filter(([, n]) => n > 0).slice(0, 3)
-  const buffIcon: Record<string, string> = { stun: '💫', burn: '🔥', poison: '☠️', slow: '❄️', atkUp: '⬆️', defUp: '🛡️', spdUp: '⚡', armorBreak: '💥', defDown: '⬇️' }
   return (
     <div className={`b-unit ${u.side} ${active ? 'ready' : ''} ${!u.alive ? 'down' : ''} ${hit ? 'hit' : ''} ${targetable ? 'targetable' : ''}`} onClick={onSelect}>
-      <div className="b-buffs">{buffs.map(([k, n]) => <span key={k} title={k}>{buffIcon[k] || k}{n}</span>)}</div>
+      <div className="b-buffs">{buffs.map(([k, n]) => <span key={k} title={k} style={{ color: BUFF_COLOR[k] || '#ddd' }}><Icon name={BUFF_ICON[k] || 'sparkle'} size={9} />{n}</span>)}</div>
       <span className={`side-badge ${u.side}`}>{u.side === 'enemy' ? '敌' : '我'}</span>
-      {u.shield > 0 && <div style={{ position: 'absolute', bottom: 22, right: 3, fontSize: 9, color: '#93c5fd' }}>🛡{u.shield}</div>}
+      {u.shield > 0 && <div style={{ position: 'absolute', bottom: 22, right: 3, fontSize: 9, color: '#93c5fd', display: 'flex', alignItems: 'center', gap: 1 }}><Icon name="shield" size={9} />{u.shield}</div>}
       <img className="bimg" src={u.art} alt={u.name} />
       <div className="bname"><span>{u.name}</span><span style={{ color: '#fbbf24' }}>{u.rarity}</span></div>
       <div className={`b-bar hp ${hpPct < 35 ? 'low' : ''}`}><div style={{ width: `${hpPct}%` }} /></div>
@@ -104,7 +113,7 @@ export function BattleScreen() {
       <img className="battle-bg" src={`/assets/bg/${bg}.png`} alt="" />
       <div className="battle-shade" />
       <div className="battle-top">
-        <button className="icon-btn" onClick={closeBattle}>✕</button>
+        <button className="icon-btn" onClick={closeBattle}><Icon name="close" size={14} /></button>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: 13, fontWeight: 800, color: '#fde68a' }}>{sourceName}</div>
           <div className="muted">回合 {battle.round} · 出手 {battle.turns}</div>
@@ -163,7 +172,9 @@ export function BattleScreen() {
             <div style={{ fontSize: 22, fontWeight: 900, color: battle.status === 'victory' ? '#fde68a' : '#fca5a5' }}>
               {battle.status === 'victory' ? '战斗胜利' : '战斗失败'}
             </div>
-            {battle.status === 'victory' && <div className="star-row">{'★'.repeat(result.stars)}{'☆'.repeat(3 - result.stars)}</div>}
+            {battle.status === 'victory' && <div className="star-row" style={{ display: 'flex', justifyContent: 'center', gap: 5, marginTop: 4 }}>
+              {[0, 1, 2].map(i => <Icon key={i} name="star" size={20} style={{ color: i < result.stars ? '#fbbf24' : 'rgba(255,255,255,.2)', fill: i < result.stars ? '#fbbf24' : 'none' }} />)}
+            </div>}
             {result.damage !== undefined && <div className="muted">本次 BOSS 伤害：{result.damage.toLocaleString()}</div>}
             {result.firstClear && <div className="tag" style={{ color: '#fbbf24', marginTop: 6 }}>首通额外奖励</div>}
             <div style={{ marginTop: 10, textAlign: 'left' }}>
