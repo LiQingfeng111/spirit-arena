@@ -23,7 +23,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
   const lvCost = o ? levelUpCost(o) : null
   const btCost = o ? breakthroughCost(o) : null
   const canBreak = o && o.level >= maxLevel(o.breakthrough) && o.breakthrough < 4
-  const canPay = (cost: Partial<Resources>) => Object.entries(cost).every(([k, v]) => data.resources[k as keyof Resources] >= (v ?? 0))
+  const canPay = (cost: Partial<Resources>) => data.infiniteCurrency || Object.entries(cost).every(([k, v]) => data.resources[k as keyof Resources] >= (v ?? 0))
 
   return (
     <Modal onClose={onClose} title={c.name}>
@@ -67,11 +67,11 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
             </div>
             <div className="list-row">
               <div><b>魂力突破</b><div className="muted row" style={{ gap: 4 }}>第 {o.breakthrough + 1} 阶 · <ResIcon k="gold" size={11} />{btCost?.gold} <ResIcon k="soulCoin" size={11} />{btCost?.soulCoin} · 碎片 10</div></div>
-              <button className="btn sm gold" disabled={!canBreak || !canPay(btCost || {}) || o.shards < 10} onClick={() => breakthrough(id)}>{o.breakthrough >= 4 ? '已满' : '突破'}</button>
+              <button className="btn sm gold" disabled={!canBreak || !canPay(btCost || {}) || (!data.infiniteCurrency && o.shards < 10)} onClick={() => breakthrough(id)}>{o.breakthrough >= 4 ? '已满' : '突破'}</button>
             </div>
             <div className="list-row">
               <div><b>升星</b><div className="muted row" style={{ gap: 4 }}>{o.star >= maxStar(c.rarity) ? <>已达最高 <Stars n={o.star} max={maxStar(c.rarity)} /></> : <><Stars n={o.star} max={maxStar(c.rarity)} /> → <Stars n={o.star + 1} max={maxStar(c.rarity)} /> · 需要碎片 {starUpShards(o)}（现有 {o.shards}）</>}</div></div>
-              <button className="btn sm gold" disabled={o.star >= maxStar(c.rarity) || o.shards < starUpShards(o)} onClick={() => starUp(id)}>{o.star >= maxStar(c.rarity) ? '已满星' : '升星'}</button>
+              <button className="btn sm gold" disabled={o.star >= maxStar(c.rarity) || (!data.infiniteCurrency && o.shards < starUpShards(o))} onClick={() => starUp(id)}>{o.star >= maxStar(c.rarity) ? '已满星' : '升星'}</button>
             </div>
           </div>}
           {tab === 'ring' && <div className="grid2">

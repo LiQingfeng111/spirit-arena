@@ -39,7 +39,7 @@ function freshSave(): SaveData {
     idleLast: Date.now(),
     stats: { stages: 0, summons: 0, upgrades: 0, arena: 0, idle: 0, boss: 0, tower: 0, wins: 0 },
     settings: { bgm: true, sfx: true, auto: false, speed: 1 },
-    testMode: false, tutorialDone: false, createdAt: Date.now(),
+    testMode: false, infiniteCurrency: false, tutorialDone: false, createdAt: Date.now(),
   }
 }
 
@@ -48,7 +48,12 @@ function loadSave(): SaveData {
     const raw = localStorage.getItem(SAVE_KEY)
     if (raw) {
       const d = JSON.parse(raw) as SaveData
-      if (d.version === 1 && d.resources && d.owned) return d
+      if (d.version === 1 && d.resources && d.owned) {
+        // 兼容旧存档：补齐草莓熊邮件与无限货币字段
+        const ids = new Set(d.mail.map(m => m.id))
+        const extra = INITIAL_MAIL.filter(m => !ids.has(m.id)).map(m => ({ ...m }))
+        return { ...d, infiniteCurrency: !!d.infiniteCurrency, mail: [...extra, ...d.mail] }
+      }
     }
   } catch { /* ignore */ }
   return freshSave()
@@ -111,6 +116,7 @@ interface GameStore {
   claimChapterChest: (chapter: number, need: number) => void
   claimBossReward: (bossId: string, tier: number) => void
   toggleTestMode: () => void
+  toggleInfiniteCurrency: () => void
   resetSave: () => void
   setSetting: (k: 'bgm' | 'sfx', v: boolean) => void
   setBgmPlaying: (v: boolean) => void
@@ -127,8 +133,9 @@ export const useGame = create<GameStore>((set, get) => {
   const update = (fn: (d: SaveData) => SaveData) => {
     const d = normalizeDaily(get().data)
     const next = fn(d)
+    const cap = next.infiniteCurrency ? 999999999 : Infinity
     next.resources = Object.fromEntries(
-      Object.entries(next.resources).map(([k, v]) => [k, Math.max(0, Math.floor(v))])
+      Object.entries(next.resources).map(([k, v]) => [k, Math.min(cap, Math.max(0, Math.floor(v)))])
     ) as unknown as Resources
     persist(next)
     set({ data: next })
@@ -152,6 +159,9 @@ export const useGame = create<GameStore>((set, get) => {
 
   const playerPower = (d: SaveData) =>
     [...d.formation.front, ...d.formation.back].filter(Boolean).reduce((sum, id) => sum + calcStats(d.owned[id!], d.formation).power, 0)
+
+  const afford = (d: SaveData, res: Resources, cost: Partial<Resources>) => d.infiniteCurrency || canPay(res, cost)
+  const spend = (d: SaveData, res: Resources, cost: Partial<Resources>) => d.infiniteCurrency ? { ...res } : pay(res, cost)
 
   return {
     data: loadSave(), screen: 'home', battle: null, battleResult: null,
@@ -230,13 +240,13 @@ export const useGame = create<GameStore>((set, get) => {
       const d = normalizeDaily(get().data)
       const ticketKey = pool === 'normal' ? 'summonTicket' : 'advancedTicket'
       const price = pool === 'normal' ? 160 : 280
-      const useTickets = Math.min(count, d.resources[ticketKey])
-      const needDiamond = (count - useTickets) * price
+      const useTickets = d.infiniteCurrency ? 0 : Math.min(count, d.resources[ticketKey])
+      const needDiamond = d.infiniteCurrency ? 0 : (count - useTickets) * price
       if (d.resources.diamond < needDiamond) {
         set({ toast: pool === 'normal' ? '召唤券或钻石不足' : '高级召唤券或钻石不足' })
         return
       }
-      let cur = { ...d, resources: pay(d.resources, { [ticketKey]: useTickets, diamond: needDiamond }) }
+      let cur = { ...d, resources: spend(d, d.resources, { [ticketKey]: useTickets, diamond: needDiamond }) }
       const owned = { ...cur.owned }
       const pity = { ...cur.pity }
       const results: SummonResult[] = []
@@ -282,8 +292,8 @@ export const useGame = create<GameStore>((set, get) => {
         for (let i = 0; i < times; i++) {
           if (cur.level >= maxLevel(cur.breakthrough)) break
           const c = levelUpCost(cur)
-          if (!canPay(res, c)) break
-          res = pay(res, c)
+          if (!afford(d, res, c)) break
+          res = spend(d, res, c)
           cur = { ...cur, level: cur.level + 1 }
           ups++
         }
@@ -298,48 +308,48 @@ export const useGame = create<GameStore>((set, get) => {
       if (!o || o.breakthrough >= 4) return d
       if (o.level < maxLevel(o.breakthrough)) { set({ toast: '需先达到当前等级上限' }); return d }
       const c = breakthroughCost(o)
-      if ((d.owned[id].shards || 0) < 10) { set({ toast: '灵兽碎片不足（需要 10 片）' }); return d }
-      if (!canPay(d.resources, c)) { set({ toast: '突破材料不足' }); return d }
+      if (!d.infiniteCurrency && (d.owned[id].shards || 0) < 10) { set({ toast: '灵兽碎片不足（需要 10 片）' }); return d }
+      if (!afford(d, d.resources, c)) { set({ toast: '突破材料不足' }); return d }
       return incMetric({
         ...d,
-        resources: pay(d.resources, c),
-        owned: { ...d.owned, [id]: { ...o, breakthrough: o.breakthrough + 1, shards: o.shards - 10 } },
+        resources: spend(d, d.resources, c),
+        owned: { ...d.owned, [id]: { ...o, breakthrough: o.breakthrough + 1, shards: d.infiniteCurrency ? o.shards : o.shards - 10 } },
       }, 'upgrades')
     }),
     starUp: id => update(d => {
       const o = d.owned[id]
       if (!o || o.star >= maxStar(BY_ID[id].rarity)) return d
       const need = starUpShards(o)
-      if (o.shards < need) { set({ toast: `碎片不足，需要 ${need} 片` }); return d }
+      if (!d.infiniteCurrency && o.shards < need) { set({ toast: `碎片不足，需要 ${need} 片` }); return d }
       return incMetric({
         ...d,
-        owned: { ...d.owned, [id]: { ...o, star: o.star + 1, shards: o.shards - need } },
+        owned: { ...d.owned, [id]: { ...o, star: o.star + 1, shards: d.infiniteCurrency ? o.shards : o.shards - need } },
       }, 'upgrades')
     }),
     ringUp: (id, slot) => update(d => {
       const o = d.owned[id]
       if (!o || o.rings[slot] >= 10) return d
       const c = ringUpCost(slot, o.rings[slot])
-      if (!canPay(d.resources, c)) { set({ toast: '魂环石或魂币不足' }); return d }
+      if (!afford(d, d.resources, c)) { set({ toast: '魂环石或魂币不足' }); return d }
       const rings = [...o.rings]; rings[slot]++
-      return incMetric({ ...d, resources: pay(d.resources, c), owned: { ...d.owned, [id]: { ...o, rings } } }, 'upgrades')
+      return incMetric({ ...d, resources: spend(d, d.resources, c), owned: { ...d.owned, [id]: { ...o, rings } } }, 'upgrades')
     }),
     boneUp: (id, slot) => update(d => {
       const o = d.owned[id]
       if (!o || o.bones[slot] >= 10) return d
       const c = boneUpCost(o.bones[slot])
-      if (!canPay(d.resources, c)) { set({ toast: '魂骨石或魂币不足' }); return d }
+      if (!afford(d, d.resources, c)) { set({ toast: '魂骨石或魂币不足' }); return d }
       const bones = [...o.bones]; bones[slot]++
-      return incMetric({ ...d, resources: pay(d.resources, c), owned: { ...d.owned, [id]: { ...o, bones } } }, 'upgrades')
+      return incMetric({ ...d, resources: spend(d, d.resources, c), owned: { ...d.owned, [id]: { ...o, bones } } }, 'upgrades')
     }),
     skillUp: (id, idx) => update(d => {
       const o = d.owned[id]
       if (!o || o.skillLevels[idx] >= 5) return d
       const c = skillUpCost(o.skillLevels[idx])
-      if (!canPay(d.resources, c)) { set({ toast: '技能升级材料不足' }); return d }
+      if (!afford(d, d.resources, c)) { set({ toast: '技能升级材料不足' }); return d }
       const skillLevels = [...o.skillLevels] as [number, number, number]
       skillLevels[idx]++
-      return incMetric({ ...d, resources: pay(d.resources, c), owned: { ...d.owned, [id]: { ...o, skillLevels } } }, 'upgrades')
+      return incMetric({ ...d, resources: spend(d, d.resources, c), owned: { ...d.owned, [id]: { ...o, skillLevels } } }, 'upgrades')
     }),
 
     setFormation: (pos, slot, id) => update(d => {
@@ -412,9 +422,10 @@ export const useGame = create<GameStore>((set, get) => {
     claimMail: id => update(d => {
       const m = d.mail.find(x => x.id === id)
       if (!m || m.claimed) return d
-      set({ toast: '邮件奖励已领取' })
+      set({ toast: m.special === 'infinite' ? '草莓熊送了你无限货币！所有消费不再扣除' : '邮件奖励已领取' })
       return {
         ...d,
+        infiniteCurrency: d.infiniteCurrency || m.special === 'infinite',
         mail: d.mail.map(x => x.id === id ? { ...x, read: true, claimed: true } : x),
         resources: addRes(d.resources, m.rewards || {}),
       }
@@ -424,7 +435,7 @@ export const useGame = create<GameStore>((set, get) => {
       const item = SHOP_ITEMS.find(x => x.id === id)
       if (!item) return d
       if ((d.shopBought[id] || 0) >= item.limit) { set({ toast: '已达每日限购' }); return d }
-      if (d.resources[item.currency as keyof Resources] < item.price) { set({ toast: '货币不足' }); return d }
+      if (!d.infiniteCurrency && d.resources[item.currency as keyof Resources] < item.price) { set({ toast: '货币不足' }); return d }
       const gain: Partial<Resources> = {}
       if (id === 's_summon') gain.summonTicket = 1
       if (id === 's_adv') gain.advancedTicket = 1
@@ -436,7 +447,7 @@ export const useGame = create<GameStore>((set, get) => {
       if (id === 's_act_ticket') gain.advancedTicket = 1
       return {
         ...d,
-        resources: addRes(pay(d.resources, { [item.currency]: item.price }), gain),
+        resources: addRes(spend(d, d.resources, { [item.currency]: item.price }), gain),
         shopBought: { ...d.shopBought, [id]: (d.shopBought[id] || 0) + 1 },
       }
     }),
@@ -444,10 +455,10 @@ export const useGame = create<GameStore>((set, get) => {
     sweepDungeon: (key, tier) => update(d => {
       if (!d.dungeons[`${key}-${tier}`]) { set({ toast: '首次通关需手动挑战' }); return d }
       const cost = [10, 15, 20][tier - 1]
-      if (d.resources.stamina < cost) { set({ toast: '体力不足' }); return d }
+      if (!d.infiniteCurrency && d.resources.stamina < cost) { set({ toast: '体力不足' }); return d }
       const rep = makeBattleRewards({ kind: 'dungeon', key, tier }, true, false)
       set({ toast: '扫荡完成' })
-      return { ...d, resources: addRes(pay(d.resources, { stamina: cost }), rep) }
+      return { ...d, resources: addRes(spend(d, d.resources, { stamina: cost }), rep) }
     }),
     claimChapterChest: (chapter, need) => update(d => {
       const key = `${chapter}-${need}`
@@ -497,6 +508,10 @@ export const useGame = create<GameStore>((set, get) => {
         persist(next); set({ data: next, toast: '已恢复正式存档' })
       }
     },
+    toggleInfiniteCurrency: () => update(d => {
+      set({ toast: d.infiniteCurrency ? '已关闭无限货币' : '草莓熊祝福生效：所有货币无限使用！' })
+      return { ...d, infiniteCurrency: !d.infiniteCurrency }
+    }),
     resetSave: () => {
       const n = freshSave()
       persist(n); localStorage.removeItem(BACKUP_KEY)

@@ -93,6 +93,7 @@ export function TopBar() {
   const data = useGame(s => s.data)
   const setScreen = useGame(s => s.setScreen)
   const toggleTestMode = useGame(s => s.toggleTestMode)
+  const toggleInfiniteCurrency = useGame(s => s.toggleInfiniteCurrency)
   const resetSave = useGame(s => s.resetSave)
   const setSetting = useGame(s => s.setSetting)
   const [showSettings, setShowSettings] = React.useState(false)
@@ -101,6 +102,7 @@ export function TopBar() {
       <div className="brand-row">
         <div className="brand">灵兽觉醒<small>魂域之战</small></div>
         <div className="row">
+          {data.infiniteCurrency && <span className="bear-chip"><img src="/assets/ui/strawberry-bear.png" alt="" style={{ width: 14, height: 14, borderRadius: 3 }} />无限</span>}
           {data.testMode && <span className="tag" style={{ color: '#fb7185' }}>测试档</span>}
           <button className="icon-btn" title="设置" onClick={() => setShowSettings(true)}><Icon name="settings" size={15} /></button>
           <button className="icon-btn" title="邮件" onClick={() => setScreen('mail')}><Icon name="mail" size={15} /></button>
@@ -108,15 +110,16 @@ export function TopBar() {
       </div>
       <div className="res-strip">
         {(['gold', 'diamond', 'stamina', 'summonTicket', 'activityCoin'] as const).map(k => (
-          <div className="res-pill" key={k}>
+          <div className={`res-pill ${data.infiniteCurrency ? 'infinite' : ''}`} key={k}>
             <ResIcon k={k} size={12} />
-            <span style={{ color: RES_COLOR[k] }}>{data.resources[k].toLocaleString()}</span>
+            <span style={{ color: RES_COLOR[k] }}>{data.infiniteCurrency ? '∞' : data.resources[k].toLocaleString()}</span>
           </div>
         ))}
       </div>
       {showSettings && <Modal onClose={() => setShowSettings(false)} title="系统设置">
         <div className="list-row"><div><b>背景音乐</b><div className="muted">主城与战斗 BGM</div></div><button className={`btn sm ${data.settings.bgm ? 'green' : 'ghost'}`} onClick={() => setSetting('bgm', !data.settings.bgm)}>{data.settings.bgm ? '开启' : '关闭'}</button></div>
         <div className="list-row"><div><b>战斗音效</b><div className="muted">技能、命中、召唤音效</div></div><button className={`btn sm ${data.settings.sfx ? 'green' : 'ghost'}`} onClick={() => setSetting('sfx', !data.settings.sfx)}>{data.settings.sfx ? '开启' : '关闭'}</button></div>
+        <div className="list-row"><div><b>草莓熊 · 无限货币</b><div className="muted">所有资源显示 ∞，抽卡、升级、商店等消费不再扣除</div></div><button className={`btn sm ${data.infiniteCurrency ? 'gold' : 'ghost'}`} onClick={toggleInfiniteCurrency}>{data.infiniteCurrency ? '已开启 / 关闭' : '开启'}</button></div>
         <div className="list-row"><div><b>全解锁测试模式</b><div className="muted">解锁全部 50 只灵兽、满级满星与海量资源；关闭后恢复正式存档</div></div><button className={`btn sm ${data.testMode ? 'gold' : ''}`} onClick={toggleTestMode}>{data.testMode ? '关闭测试档' : '开启测试档'}</button></div>
         <div className="list-row"><div><b>重置存档</b><div className="muted">清空本地进度并重新开始（不可撤销）</div></div><button className="btn sm ghost" onClick={() => { if (window.confirm('确定重置全部存档？')) { resetSave(); setShowSettings(false) } }}>重置</button></div>
         <div className="muted" style={{ textAlign: 'center', marginTop: 10 }}>灵兽觉醒 · 魂域之战 v0.1.1 · 个人非商用学习版<br />图像/音频资源来自 spirit-beasts 仓库，已剔除异常页面截图</div>

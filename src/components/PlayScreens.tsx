@@ -241,7 +241,7 @@ export function ShopScreen() {
       {SHOP_ITEMS.map(item => {
         const bought = data.shopBought[item.id] || 0
         const currency = item.currency as keyof Resources
-        const enough = data.resources[currency] >= item.price
+        const enough = data.infiniteCurrency || data.resources[currency] >= item.price
         return (
           <div className="list-row" key={item.id}>
             <div className="dungeon-icon" style={{ color: RES_LABEL[currency] ? '#fbbf24' : '#fff' }}><Icon name={itemIcon[item.id] || 'bag'} size={19} /></div>
@@ -263,18 +263,30 @@ export function MailScreen() {
   const data = useGame(s => s.data)
   const claim = useGame(s => s.claimMail)
   const read = useGame(s => s.readMail)
+  const special = (m: { special?: string }) => m.special === 'infinite'
   return (
     <div>
       <div className="section-title">系统邮件 <span className="sub">{data.mail.filter(m => !m.read).length} 封未读</span></div>
       {data.mail.map(m => (
-        <div className="panel" key={m.id} style={{ marginBottom: 8, borderColor: m.read ? undefined : 'rgba(251,191,36,.45)' }} onClick={() => !m.read && read(m.id)}>
+        <div className={`panel ${special(m) ? 'bear-mail' : ''}`} key={m.id}
+          style={{ marginBottom: 8, borderColor: special(m) ? 'rgba(244,143,177,.65)' : m.read ? undefined : 'rgba(251,191,36,.45)' }}
+          onClick={() => !m.read && read(m.id)}>
           <div className="between">
-            <b style={{ fontSize: 13 }}>{m.title}</b>
+            <div className="row" style={{ gap: 7 }}>
+              {m.avatar && <img className="bear-avatar" src={m.avatar} alt={m.sender || '草莓熊'} />}
+              <div>
+                {m.sender && <div style={{ fontSize: 10, color: '#f9a8d4', fontWeight: 800 }}>发件人：{m.sender}</div>}
+                <b style={{ fontSize: 13 }}>{m.title}</b>
+              </div>
+            </div>
             {!m.read && <span className="tag" style={{ color: '#fbbf24' }}>NEW</span>}
           </div>
           <div className="muted" style={{ margin: '5px 0', lineHeight: 1.6 }}>{m.body}</div>
+          {special(m) && <div className="bear-infinite-note"><Icon name="sparkle" size={12} /> 领取后解锁「无限货币」：所有消费不再扣除，顶栏显示 ∞</div>}
           {m.rewards && <RewardChips rewards={m.rewards} />}
-          {m.rewards && <button className="btn sm gold" style={{ marginTop: 8 }} disabled={m.claimed} onClick={e => { e.stopPropagation(); claim(m.id) }}>{m.claimed ? '已领取' : '领取附件'}</button>}
+          {m.rewards && <button className={`btn sm ${special(m) ? 'gold' : 'gold'}`} style={{ marginTop: 8 }} disabled={m.claimed} onClick={e => { e.stopPropagation(); claim(m.id) }}>
+            {m.claimed ? (special(m) ? (data.infiniteCurrency ? '无限货币已生效' : '已领取') : '已领取') : special(m) ? '领取草莓熊无限礼袋' : '领取附件'}
+          </button>}
         </div>
       ))}
     </div>

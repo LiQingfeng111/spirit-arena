@@ -1,0 +1,13 @@
+{
+  "name": "灵兽觉醒 · 魂域之战",
+  "short_name": "灵兽觉醒",
+  "description": "暗金奇幻回合制灵兽卡牌单机版",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0917",
+  "theme_color": "#0c0a1a",
+  "icons": [
+    { "src": "/icons/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -26,6 +26,11 @@ export default function App() {
     if (screen !== 'battle') startBgm(data.settings.bgm, false)
   }, [screen, data.settings.bgm])
   useEffect(() => { scrollRef.current?.scrollTo(0, 0) }, [screen])
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => useGame.getState().clearToast(), 2600)
+    return () => clearTimeout(timer)
+  }, [toast])
 
   const onFirstTap = () => {
     if (!started.current) {

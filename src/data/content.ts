@@ -195,6 +195,14 @@ export const SHOP_ITEMS = [
 
 export const INITIAL_MAIL: MailItem[] = [
   {
+    id: 'strawberry_bear',
+    title: '【草莓熊】草莓味的无限礼袋',
+    body: '嘿嘿，我是草莓熊！闻到了吗？这袋刚摘的草莓金币送你啦～从现在起，魂币、钻石、体力、召唤券……所有货币都用不完，随便抽、随便升星，和灵兽们痛痛快快玩吧！',
+    time: '开服', sender: '草莓熊', avatar: '/assets/ui/strawberry-bear.png', special: 'infinite',
+    rewards: { diamond: 9999, gold: 999999, summonTicket: 30, advancedTicket: 10, expPotion: 999, ringStone: 999, boneStone: 999, soulCoin: 9999, stamina: 9999, activityCoin: 9999 },
+    read: false, claimed: false,
+  },
+  {
     id: 'welcome', title: '【系统】魂域启程礼', body: '欢迎来到灵兽觉醒！赠送 10 连召唤券、钻石与起始灵兽资源，愿你在魂域所向披靡。',
     time: '开服', rewards: { diamond: 1200, summonTicket: 10, advancedTicket: 3, gold: 10000 }, read: false, claimed: false,
   },

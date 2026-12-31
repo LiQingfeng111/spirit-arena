@@ -45,11 +45,11 @@ export function GachaScreen() {
         </div>
         <div className="progress-track"><div className="progress-fill" style={{ width: `${Math.min(100, data.pity[pool] / 50 * 100)}%` }} /></div>
         <div className="grid2" style={{ marginTop: 10 }}>
-          <button className="btn" disabled={data.resources.diamond < price && data.resources[ticketKey] < 1} onClick={() => doSummon(1)}>
-            召唤 1 次<div className="muted row" style={{ justifyContent: 'center', color: '#e9d5ff', marginTop: 2 }}>{data.resources[ticketKey] > 0 ? <><ResIcon k={ticketKey} size={11} />×1（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price}</>}</div>
+          <button className="btn" disabled={!data.infiniteCurrency && data.resources.diamond < price && data.resources[ticketKey] < 1} onClick={() => doSummon(1)}>
+            召唤 1 次<div className="muted row" style={{ justifyContent: 'center', color: '#e9d5ff', marginTop: 2 }}>{data.infiniteCurrency ? '∞ 无限免费' : data.resources[ticketKey] > 0 ? <><ResIcon k={ticketKey} size={11} />×1（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price}</>}</div>
           </button>
-          <button className="btn gold" disabled={data.resources.diamond < price * 10 && data.resources[ticketKey] < 10} onClick={() => doSummon(10)}>
-            十连召唤<div className="muted row" style={{ justifyContent: 'center', color: '#78350f', marginTop: 2 }}>{data.resources[ticketKey] >= 10 ? <><ResIcon k={ticketKey} size={11} />×10（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price * 10}</>}</div>
+          <button className="btn gold" disabled={!data.infiniteCurrency && data.resources.diamond < price * 10 && data.resources[ticketKey] < 10} onClick={() => doSummon(10)}>
+            十连召唤<div className="muted row" style={{ justifyContent: 'center', color: '#78350f', marginTop: 2 }}>{data.infiniteCurrency ? '∞ 无限免费' : data.resources[ticketKey] >= 10 ? <><ResIcon k={ticketKey} size={11} />×10（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price * 10}</>}</div>
           </button>
         </div>
       </div>

@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+}
+
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+def releaseKeyFile = localProps.getProperty('RELEASE_KEYSTORE') ?
+        rootProject.file(localProps.getProperty('RELEASE_KEYSTORE')) : null
+def hasReleaseKey = releaseKeyFile != null && releaseKeyFile.exists()
+
+android {
+    compileSdkVersion 30
+    buildToolsVersion '30.0.2'
+
+    defaultConfig {
+        applicationId 'com.lingqi.spiritarena'
+        minSdkVersion 21
+        targetSdkVersion 30
+        versionCode 2
+        versionName '0.2.0'
+        resConfigs 'zh-rCN'
+    }
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile releaseKeyFile
+                storePassword localProps.getProperty('RELEASE_STORE_PASSWORD')
+                keyAlias localProps.getProperty('RELEASE_KEY_ALIAS')
+                keyPassword localProps.getProperty('RELEASE_KEY_PASSWORD')
+                v1SigningEnabled true
+                v2SigningEnabled true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (hasReleaseKey) signingConfig signingConfigs.release
+        }
+        debug {
+            applicationIdSuffix '.debug'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+
+    aaptOptions {
+        noCompress 'ogg', 'mp3', 'wav'
+    }
+
+    packagingOptions {
+        exclude 'META-INF/*'
+    }
+}
+
+// 将 Vite 构建产物复制到 assets/www，打进离线 APK
+task copyWebAssets(type: Copy) {
+    from(rootProject.file('../dist'))
+    into(file('src/main/assets/www'))
+    include '**/*'
+}
+preBuild.dependsOn copyWebAssets

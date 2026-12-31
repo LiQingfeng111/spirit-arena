@@ -134,6 +134,9 @@ export interface MailItem {
   title: string
   body: string
   time: string
+  sender?: string
+  avatar?: string
+  special?: 'infinite'
   rewards?: Partial<Resources>
   read: boolean
   claimed: boolean
@@ -176,6 +179,7 @@ export interface SaveData {
   stats: { stages: number; summons: number; upgrades: number; arena: number; idle: number; boss: number; tower: number; wins: number }
   settings: { bgm: boolean; sfx: boolean; auto: boolean; speed: 1 | 2 | 3 }
   testMode: boolean
+  infiniteCurrency: boolean
   tutorialDone: boolean
   createdAt: number
 }
