@@ -246,7 +246,9 @@ if __name__ == '__main__':
     icon = os.path.join(pub, 'icons', 'app-icon-512.png')
     bear = os.path.join(pub, 'assets', 'ui', 'strawberry-bear.png')
     make_app_icon(icon)
-    make_bear_avatar(bear)
+    # 用户自定义草莓熊头像已放入 public/assets/ui/strawberry-bear.png 时不要覆盖
+    if not os.path.exists(bear):
+        make_bear_avatar(bear)
     android_res = os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res')
     make_android_icons(icon, android_res)
     print('generated:', icon, bear, 'and android mipmaps')

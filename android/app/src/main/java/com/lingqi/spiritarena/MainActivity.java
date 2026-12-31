@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setTextZoom(100);
-        s.setUserAgentString(s.getUserAgentString() + " SpiritArena/0.2.0 (Offline)");
+        s.setUserAgentString(s.getUserAgentString() + " SpiritArena/0.2.2 (Offline)");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
