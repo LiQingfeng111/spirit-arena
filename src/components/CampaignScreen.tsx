@@ -1,0 +1,75 @@
+import React, { useState } from 'react'
+import { CHAPTERS, STAGES, STAGE_BY_KEY } from '../data/content'
+import { useGame } from '../store/gameStore'
+
+export function CampaignScreen() {
+  const data = useGame(s => s.data)
+  const startBattle = useGame(s => s.startBattle)
+  const claimChapterChest = useGame(s => s.claimChapterChest)
+  const [chapter, setChapter] = useState(1)
+  const stages = STAGES.filter(s => s.chapter === chapter)
+  const ch = CHAPTERS[chapter - 1]
+  const totalStars = Object.values(data.campaign).reduce((a, v) => a + v.stars, 0)
+  const unlocked = (key: string) => {
+    const [c, s] = key.split('-').map(Number)
+    if (c < chapter) return true
+    if (s === 1) return c === 1 || Object.keys(data.campaign).some(k => k.startsWith(`${c - 1}-`))
+    return !!data.campaign[`${c}-${s - 1}`]
+  }
+
+  return (
+    <div>
+      <div className="section-title">主线征途 <span className="sub">总星数 {totalStars} / 180</span></div>
+      <div className="tabs">
+        {CHAPTERS.map(c => <button key={c.id} className={`tab ${chapter === c.id ? 'active' : ''}`} onClick={() => setChapter(c.id)}>第{c.id}章</button>)}
+      </div>
+      <div className="panel" style={{ background: `linear-gradient(120deg,rgba(124,58,237,.24),rgba(15,12,36,.9)),url(/assets/bg/${ch.bg}.png)`, backgroundSize: 'cover', backgroundBlendMode: 'overlay' }}>
+        <div style={{ fontSize: 15, fontWeight: 800, color: '#fde68a' }}>{ch.name}</div>
+        <div className="muted" style={{ marginTop: 3 }}>{ch.desc}</div>
+        <div className="row" style={{ marginTop: 8 }}>
+          <span className="chip">推荐战力 {STAGES[(chapter - 1) * 10].power.toLocaleString()}</span>
+          <span className="chip">★ 星星宝箱 10 / 20 / 30</span>
+        </div>
+      </div>
+      <div className="section-title">关卡列表 <span className="sub">通关解锁下一关</span></div>
+      <div className="list-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: 8 }}>
+        {stages.map(st => {
+          const prog = data.campaign[st.key]
+          const open = unlocked(st.key)
+          const star = prog?.stars || 0
+          return (
+            <div key={st.key} className="between" style={{ opacity: open ? 1 : .45 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <div style={{ width: 32, height: 32, borderRadius: 9, display: 'grid', placeItems: 'center', fontWeight: 800, background: st.type === 'boss' ? '#7f1d1d' : st.type === 'elite' ? '#581c87' : 'rgba(255,255,255,.08)', border: '1px solid var(--border)' }}>
+                  {st.type === 'boss' ? '👑' : st.type === 'elite' ? '⚡' : st.stage}
+                </div>
+                <div>
+                  <div style={{ fontSize: 12, fontWeight: 700 }}>{st.name} {st.type !== 'normal' && <span className="tag" style={{ color: st.type === 'boss' ? '#f87171' : '#c084fc' }}>{st.type === 'boss' ? 'BOSS' : '精英'}</span>}</div>
+                  <div className="muted">Lv.{st.level} · 战力 {st.power.toLocaleString()} · {'★'.repeat(star)}{'☆'.repeat(3 - star)}</div>
+                </div>
+              </div>
+              <button className={`btn sm ${open ? (prog ? 'ghost' : 'gold') : 'ghost'}`} disabled={!open} onClick={() => startBattle({ kind: 'campaign', chapter: st.chapter, stage: st.stage })}>
+                {!open ? '🔒' : prog ? '再战' : '挑战'}
+              </button>
+            </div>
+          )
+        })}
+      </div>
+      <div className="panel2" style={{ marginTop: 8 }}>
+        <div className="between"><b style={{ fontSize: 12 }}>章节星级宝箱</b><span className="muted">本章 {stages.reduce((a, s) => a + (data.campaign[s.key]?.stars || 0), 0)} / 30 ★</span></div>
+        <div className="grid3" style={{ marginTop: 8 }}>
+          {[10, 20, 30].map((need, i) => {
+            const stars = stages.reduce((a, s) => a + (data.campaign[s.key]?.stars || 0), 0)
+            const claimed = data.chapterChests[`${chapter}-${need}`]
+            return <div key={need} className="panel2" style={{ textAlign: 'center', opacity: stars >= need ? 1 : .5, padding: 8, cursor: stars >= need && !claimed ? 'pointer' : 'default' }}
+              onClick={() => stars >= need && !claimed && claimChapterChest(chapter, need)}>
+              <div style={{ fontSize: 20 }}>{claimed ? '✅' : stars >= need ? '🎁' : '🔒'}</div>
+              <div className="muted">{need} 星</div>
+              <div style={{ fontSize: 10, color: '#fde68a' }}>{['💎150', '💎300', '🌟高级券×2 💎400'][i]}</div>
+            </div>
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}

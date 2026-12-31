@@ -1,0 +1,1578 @@
+[
+ {
+  "id": "1",
+  "name": "妙蛙种子",
+  "nameEn": "bulbasaur",
+  "types": [
+   "草",
+   "毒"
+  ],
+  "faction": "草",
+  "rarity": "R",
+  "role": "辅助",
+  "desc": "在出生后的一段时间内，它会吸收背上种子里储存着的营养成长。",
+  "color": [
+   120,
+   200,
+   80
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1220,
+   "atk": 565,
+   "def": 378,
+   "spd": 148
+  },
+  "skills": {
+   "basic": "藤鞭·妙蛙种子",
+   "active": "魂力共鸣",
+   "ultimate": "武魂真身·妙蛙种子"
+  },
+  "art": "/assets/monsters/1.png",
+  "icon": "/assets/icons/1.png"
+ },
+ {
+  "id": "4",
+  "name": "小火龙",
+  "nameEn": "charmander",
+  "types": [
+   "火"
+  ],
+  "faction": "火",
+  "rarity": "R",
+  "role": "强攻",
+  "desc": "生下来的时候，尾巴上就有火焰在燃烧。火焰熄灭时，它的生命也会结束。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1100,
+   "atk": 525,
+   "def": 336,
+   "spd": 188
+  },
+  "skills": {
+   "basic": "炎刃·小火龙",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·小火龙"
+  },
+  "art": "/assets/monsters/4.png",
+  "icon": "/assets/icons/4.png"
+ },
+ {
+  "id": "7",
+  "name": "杰尼龟",
+  "nameEn": "squirtle",
+  "types": [
+   "水"
+  ],
+  "faction": "水",
+  "rarity": "R",
+  "role": "防御",
+  "desc": "当它遇到危险的时候，会将四肢收回龟壳里保护自己，同时从嘴里喷出水来。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1200,
+   "atk": 445,
+   "def": 490,
+   "spd": 144
+  },
+  "skills": {
+   "basic": "水炮·杰尼龟",
+   "active": "玄甲护体",
+   "ultimate": "武魂真身·杰尼龟"
+  },
+  "art": "/assets/monsters/7.png",
+  "icon": "/assets/icons/7.png"
+ },
+ {
+  "id": "25",
+  "name": "皮卡丘",
+  "nameEn": "pikachu",
+  "types": [
+   "电"
+  ],
+  "faction": "雷",
+  "rarity": "R",
+  "role": "敏攻",
+  "desc": "皮卡丘们把尾巴贴在一起交换电流，其实是在互相打招呼。",
+  "color": [
+   248,
+   208,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1020,
+   "atk": 485,
+   "def": 315,
+   "spd": 238
+  },
+  "skills": {
+   "basic": "电光·皮卡丘",
+   "active": "瞬影连击",
+   "ultimate": "武魂真身·皮卡丘"
+  },
+  "art": "/assets/monsters/25.png",
+  "icon": "/assets/icons/25.png"
+ },
+ {
+  "id": "37",
+  "name": "六尾",
+  "nameEn": "vulpix",
+  "types": [
+   "火"
+  ],
+  "faction": "火",
+  "rarity": "R",
+  "role": "辅助",
+  "desc": "随着身体的成长，６根尾巴的毛发也会变得更漂亮。紧紧抱着它时能感到微微的温暖。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1080,
+   "atk": 445,
+   "def": 315,
+   "spd": 188
+  },
+  "skills": {
+   "basic": "炎刃·六尾",
+   "active": "魂力共鸣",
+   "ultimate": "武魂真身·六尾"
+  },
+  "art": "/assets/monsters/37.png",
+  "icon": "/assets/icons/37.png"
+ },
+ {
+  "id": "63",
+  "name": "凯西",
+  "nameEn": "abra",
+  "types": [
+   "超能力"
+  ],
+  "faction": "星灵",
+  "rarity": "R",
+  "role": "辅助",
+  "desc": "能够在睡梦中使出瞬间移动。据说它睡得越熟，就能移动到越遥远的地方。",
+  "color": [
+   248,
+   88,
+   136
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 820,
+   "atk": 885,
+   "def": 140,
+   "spd": 238
+  },
+  "skills": {
+   "basic": "星芒·凯西",
+   "active": "魂力共鸣",
+   "ultimate": "武魂真身·凯西"
+  },
+  "art": "/assets/monsters/63.png",
+  "icon": "/assets/icons/63.png"
+ },
+ {
+  "id": "66",
+  "name": "腕力",
+  "nameEn": "machop",
+  "types": [
+   "格斗"
+  ],
+  "faction": "龙武",
+  "rarity": "R",
+  "role": "强攻",
+  "desc": "时时刻刻都充满力量。由于体力过剩而去举起岩石消磨时间，也因此变得更强。",
+  "color": [
+   192,
+   48,
+   40
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1720,
+   "atk": 685,
+   "def": 385,
+   "spd": 128
+  },
+  "skills": {
+   "basic": "龙爪·腕力",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·腕力"
+  },
+  "art": "/assets/monsters/66.png",
+  "icon": "/assets/icons/66.png"
+ },
+ {
+  "id": "69",
+  "name": "喇叭芽",
+  "nameEn": "bellsprout",
+  "types": [
+   "草",
+   "毒"
+  ],
+  "faction": "草",
+  "rarity": "R",
+  "role": "控制",
+  "desc": "喜欢温度高，有一定湿度的地方。它会用身上的藤蔓抓小虫来吃。",
+  "color": [
+   120,
+   200,
+   80
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1320,
+   "atk": 645,
+   "def": 280,
+   "spd": 138
+  },
+  "skills": {
+   "basic": "藤鞭·喇叭芽",
+   "active": "魂力禁锢",
+   "ultimate": "武魂真身·喇叭芽"
+  },
+  "art": "/assets/monsters/69.png",
+  "icon": "/assets/icons/69.png"
+ },
+ {
+  "id": "79",
+  "name": "呆呆兽",
+  "nameEn": "slowpoke",
+  "types": [
+   "水",
+   "超能力"
+  ],
+  "faction": "水",
+  "rarity": "R",
+  "role": "防御",
+  "desc": "把尾巴泡在水里后会有甜味渗出，因此它会以尾巴为诱饵吸引宝可梦并将其钓起。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2120,
+   "atk": 565,
+   "def": 490,
+   "spd": 88
+  },
+  "skills": {
+   "basic": "水炮·呆呆兽",
+   "active": "玄甲护体",
+   "ultimate": "武魂真身·呆呆兽"
+  },
+  "art": "/assets/monsters/79.png",
+  "icon": "/assets/icons/79.png"
+ },
+ {
+  "id": "81",
+  "name": "小磁怪",
+  "nameEn": "magnemite",
+  "types": [
+   "电",
+   "钢"
+  ],
+  "faction": "雷",
+  "rarity": "R",
+  "role": "控制",
+  "desc": "靠吃电来维持生命。会一边从左右两边的组件放射电磁波一边在空中飞行。",
+  "color": [
+   248,
+   208,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 820,
+   "atk": 805,
+   "def": 525,
+   "spd": 148
+  },
+  "skills": {
+   "basic": "电光·小磁怪",
+   "active": "魂力禁锢",
+   "ultimate": "武魂真身·小磁怪"
+  },
+  "art": "/assets/monsters/81.png",
+  "icon": "/assets/icons/81.png"
+ },
+ {
+  "id": "92",
+  "name": "鬼斯",
+  "nameEn": "gastly",
+  "types": [
+   "幽灵",
+   "毒"
+  ],
+  "faction": "暗影",
+  "rarity": "R",
+  "role": "敏攻",
+  "desc": "能用稀薄气体状的身体潜入任何地方，但只要起风就会被吹跑。",
+  "color": [
+   112,
+   88,
+   152
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 920,
+   "atk": 845,
+   "def": 245,
+   "spd": 218
+  },
+  "skills": {
+   "basic": "暗袭·鬼斯",
+   "active": "瞬影连击",
+   "ultimate": "武魂真身·鬼斯"
+  },
+  "art": "/assets/monsters/92.png",
+  "icon": "/assets/icons/92.png"
+ },
+ {
+  "id": "95",
+  "name": "大岩蛇",
+  "nameEn": "onix",
+  "types": [
+   "岩石",
+   "地面"
+  ],
+  "faction": "龙武",
+  "rarity": "R",
+  "role": "防御",
+  "desc": "弯曲扭动巨大结实的身体，以时速８０公里的猛烈劲头向前挖进。",
+  "color": [
+   184,
+   160,
+   56
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1020,
+   "atk": 405,
+   "def": 1155,
+   "spd": 198
+  },
+  "skills": {
+   "basic": "龙爪·大岩蛇",
+   "active": "玄甲护体",
+   "ultimate": "武魂真身·大岩蛇"
+  },
+  "art": "/assets/monsters/95.png",
+  "icon": "/assets/icons/95.png"
+ },
+ {
+  "id": "120",
+  "name": "海星星",
+  "nameEn": "staryu",
+  "types": [
+   "水"
+  ],
+  "faction": "水",
+  "rarity": "R",
+  "role": "控制",
+  "desc": "虽然会遭到鱼宝可梦的啄食，但身体即使被咬掉一块也能马上再生，所以完全不在意。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 920,
+   "atk": 605,
+   "def": 420,
+   "spd": 228
+  },
+  "skills": {
+   "basic": "水炮·海星星",
+   "active": "魂力禁锢",
+   "ultimate": "武魂真身·海星星"
+  },
+  "art": "/assets/monsters/120.png",
+  "icon": "/assets/icons/120.png"
+ },
+ {
+  "id": "133",
+  "name": "伊布",
+  "nameEn": "eevee",
+  "types": [
+   "一般"
+  ],
+  "faction": "星灵",
+  "rarity": "R",
+  "role": "辅助",
+  "desc": "由于不稳定的遗传基因，蕴含着各种各样进化可能性的特殊宝可梦。",
+  "color": [
+   168,
+   168,
+   120
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1420,
+   "atk": 485,
+   "def": 385,
+   "spd": 168
+  },
+  "skills": {
+   "basic": "星芒·伊布",
+   "active": "魂力共鸣",
+   "ultimate": "武魂真身·伊布"
+  },
+  "art": "/assets/monsters/133.png",
+  "icon": "/assets/icons/133.png"
+ },
+ {
+  "id": "26",
+  "name": "雷丘",
+  "nameEn": "raichu",
+  "types": [
+   "电"
+  ],
+  "faction": "雷",
+  "rarity": "SR",
+  "role": "敏攻",
+  "desc": "如果电囊空了，它就会直直地竖起尾巴，收集空气中的电流。",
+  "color": [
+   248,
+   208,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1520,
+   "atk": 765,
+   "def": 420,
+   "spd": 278
+  },
+  "skills": {
+   "basic": "电光·雷丘",
+   "active": "瞬影连击",
+   "ultimate": "武魂真身·雷丘"
+  },
+  "art": "/assets/monsters/26.png",
+  "icon": "/assets/icons/26.png"
+ },
+ {
+  "id": "38",
+  "name": "九尾",
+  "nameEn": "ninetales",
+  "types": [
+   "火"
+  ],
+  "faction": "火",
+  "rarity": "SR",
+  "role": "控制",
+  "desc": "聪明伶俐，但爱记仇。据说如果敢乱抓它的尾巴，它就会缠着你作祟１０００年。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1780,
+   "atk": 693,
+   "def": 560,
+   "spd": 258
+  },
+  "skills": {
+   "basic": "炎刃·九尾",
+   "active": "魂力禁锢",
+   "ultimate": "武魂真身·九尾"
+  },
+  "art": "/assets/monsters/38.png",
+  "icon": "/assets/icons/38.png"
+ },
+ {
+  "id": "59",
+  "name": "风速狗",
+  "nameEn": "arcanine",
+  "types": [
+   "火"
+  ],
+  "faction": "火",
+  "rarity": "SR",
+  "role": "强攻",
+  "desc": "从古时候起就是俘获了众多人心的美丽宝可梦。能像飞一样轻巧地奔跑。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2120,
+   "atk": 925,
+   "def": 595,
+   "spd": 248
+  },
+  "skills": {
+   "basic": "炎刃·风速狗",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·风速狗"
+  },
+  "art": "/assets/monsters/59.png",
+  "icon": "/assets/icons/59.png"
+ },
+ {
+  "id": "65",
+  "name": "胡地",
+  "nameEn": "alakazam",
+  "types": [
+   "超能力"
+  ],
+  "faction": "星灵",
+  "rarity": "SR",
+  "role": "强攻",
+  "desc": "会操纵强大的超能力。据说它双手握着的汤勺就是用那力量制造出来的。",
+  "color": [
+   248,
+   88,
+   136
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1420,
+   "atk": 1125,
+   "def": 350,
+   "spd": 298
+  },
+  "skills": {
+   "basic": "星芒·胡地",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·胡地"
+  },
+  "art": "/assets/monsters/65.png",
+  "icon": "/assets/icons/65.png"
+ },
+ {
+  "id": "68",
+  "name": "怪力",
+  "nameEn": "machamp",
+  "types": [
+   "格斗"
+  ],
+  "faction": "龙武",
+  "rarity": "SR",
+  "role": "强攻",
+  "desc": "４只手臂在思考之前就会反射性地行动，使出多发拳击。",
+  "color": [
+   192,
+   48,
+   40
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2120,
+   "atk": 1085,
+   "def": 595,
+   "spd": 168
+  },
+  "skills": {
+   "basic": "龙爪·怪力",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·怪力"
+  },
+  "art": "/assets/monsters/68.png",
+  "icon": "/assets/icons/68.png"
+ },
+ {
+  "id": "124",
+  "name": "迷唇姐",
+  "nameEn": "jynx",
+  "types": [
+   "冰",
+   "超能力"
+  ],
+  "faction": "冰",
+  "rarity": "SR",
+  "role": "控制",
+  "desc": "伽勒尔的迷唇姐外表靓丽，拥有纤细叫声的也不在少数，甚至有为其着迷的粉丝。",
+  "color": [
+   152,
+   216,
+   216
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1620,
+   "atk": 965,
+   "def": 280,
+   "spd": 248
+  },
+  "skills": {
+   "basic": "冰棱·迷唇姐",
+   "active": "魂力禁锢",
+   "ultimate": "武魂真身·迷唇姐"
+  },
+  "art": "/assets/monsters/124.png",
+  "icon": "/assets/icons/124.png"
+ },
+ {
+  "id": "121",
+  "name": "宝石海星",
+  "nameEn": "starmie",
+  "types": [
+   "水",
+   "超能力"
+  ],
+  "faction": "水",
+  "rarity": "SR",
+  "role": "敏攻",
+  "desc": "会高速旋转着身体一边游泳一边吸收微小的浮游生物。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1520,
+   "atk": 845,
+   "def": 630,
+   "spd": 288
+  },
+  "skills": {
+   "basic": "水炮·宝石海星",
+   "active": "瞬影连击",
+   "ultimate": "武魂真身·宝石海星"
+  },
+  "art": "/assets/monsters/121.png",
+  "icon": "/assets/icons/121.png"
+ },
+ {
+  "id": "130",
+  "name": "暴鲤龙",
+  "nameEn": "gyarados",
+  "types": [
+   "水",
+   "飞行"
+  ],
+  "faction": "水",
+  "rarity": "SR",
+  "role": "强攻",
+  "desc": "就算是在狂风暴雨中，只要发狂的暴鲤龙出现，一切都会被它烧毁殆尽。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2220,
+   "atk": 1045,
+   "def": 588,
+   "spd": 220
+  },
+  "skills": {
+   "basic": "水炮·暴鲤龙",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·暴鲤龙"
+  },
+  "art": "/assets/monsters/130.png",
+  "icon": "/assets/icons/130.png"
+ },
+ {
+  "id": "131",
+  "name": "拉普拉斯",
+  "nameEn": "lapras",
+  "types": [
+   "水",
+   "冰"
+  ],
+  "faction": "冰",
+  "rarity": "SR",
+  "role": "防御",
+  "desc": "十分耐寒，不畏冰海。皮肤滑滑的，摸上去会有点凉。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2920,
+   "atk": 725,
+   "def": 595,
+   "spd": 178
+  },
+  "skills": {
+   "basic": "冰棱·拉普拉斯",
+   "active": "玄甲护体",
+   "ultimate": "武魂真身·拉普拉斯"
+  },
+  "art": "/assets/monsters/131.png",
+  "icon": "/assets/icons/131.png"
+ },
+ {
+  "id": "134",
+  "name": "水伊布",
+  "nameEn": "vaporeon",
+  "types": [
+   "水"
+  ],
+  "faction": "水",
+  "rarity": "SR",
+  "role": "治疗",
+  "desc": "身体细胞的结构与水分子相似。它能和水融为一体，让别人无法看见它。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2920,
+   "atk": 925,
+   "def": 455,
+   "spd": 188
+  },
+  "skills": {
+   "basic": "水炮·水伊布",
+   "active": "生命绽放",
+   "ultimate": "武魂真身·水伊布"
+  },
+  "art": "/assets/monsters/134.png",
+  "icon": "/assets/icons/134.png"
+ },
+ {
+  "id": "135",
+  "name": "雷伊布",
+  "nameEn": "jolteon",
+  "types": [
+   "电"
+  ],
+  "faction": "雷",
+  "rarity": "SR",
+  "role": "敏攻",
+  "desc": "能够吸入空气中的负离子，有时会吐出大约有１００００伏特的高压电。",
+  "color": [
+   248,
+   208,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1620,
+   "atk": 925,
+   "def": 455,
+   "spd": 318
+  },
+  "skills": {
+   "basic": "电光·雷伊布",
+   "active": "瞬影连击",
+   "ultimate": "武魂真身·雷伊布"
+  },
+  "art": "/assets/monsters/135.png",
+  "icon": "/assets/icons/135.png"
+ },
+ {
+  "id": "136",
+  "name": "火伊布",
+  "nameEn": "flareon",
+  "types": [
+   "火"
+  ],
+  "faction": "火",
+  "rarity": "SR",
+  "role": "强攻",
+  "desc": "会将吸入的空气的一部分传送到自己体内的火囊里，制造出１７００度的火焰。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1620,
+   "atk": 1085,
+   "def": 455,
+   "spd": 188
+  },
+  "skills": {
+   "basic": "炎刃·火伊布",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·火伊布"
+  },
+  "art": "/assets/monsters/136.png",
+  "icon": "/assets/icons/136.png"
+ },
+ {
+  "id": "196",
+  "name": "太阳伊布",
+  "nameEn": "espeon",
+  "types": [
+   "超能力"
+  ],
+  "faction": "星灵",
+  "rarity": "SR",
+  "role": "辅助",
+  "desc": "从额头的珠子放射出精神力量进行战斗。当力量用尽时，珠子的颜色也会褪去。",
+  "color": [
+   248,
+   88,
+   136
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1620,
+   "atk": 1085,
+   "def": 455,
+   "spd": 278
+  },
+  "skills": {
+   "basic": "星芒·太阳伊布",
+   "active": "魂力共鸣",
+   "ultimate": "武魂真身·太阳伊布"
+  },
+  "art": "/assets/monsters/196.png",
+  "icon": "/assets/icons/196.png"
+ },
+ {
+  "id": "197",
+  "name": "月亮伊布",
+  "nameEn": "umbreon",
+  "types": [
+   "恶"
+  ],
+  "faction": "暗影",
+  "rarity": "SR",
+  "role": "防御",
+  "desc": "在满月之夜或是兴奋的时候，它身上圈圈一样的花纹就会发出金黄色的光。",
+  "color": [
+   112,
+   88,
+   72
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2220,
+   "atk": 565,
+   "def": 805,
+   "spd": 188
+  },
+  "skills": {
+   "basic": "暗袭·月亮伊布",
+   "active": "玄甲护体",
+   "ultimate": "武魂真身·月亮伊布"
+  },
+  "art": "/assets/monsters/197.png",
+  "icon": "/assets/icons/197.png"
+ },
+ {
+  "id": "282",
+  "name": "沙奈朵",
+  "nameEn": "gardevoir",
+  "types": [
+   "超能力",
+   "妖精"
+  ],
+  "faction": "星灵",
+  "rarity": "SR",
+  "role": "辅助",
+  "desc": "如果是为了保护训练家，它就会用尽自己的精神力量制造出小型黑洞。",
+  "color": [
+   248,
+   88,
+   136
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1680,
+   "atk": 1045,
+   "def": 490,
+   "spd": 218
+  },
+  "skills": {
+   "basic": "星芒·沙奈朵",
+   "active": "魂力共鸣",
+   "ultimate": "武魂真身·沙奈朵"
+  },
+  "art": "/assets/monsters/282.png",
+  "icon": "/assets/icons/282.png"
+ },
+ {
+  "id": "448",
+  "name": "路卡利欧",
+  "nameEn": "lucario",
+  "types": [
+   "格斗",
+   "钢"
+  ],
+  "faction": "龙武",
+  "rarity": "SR",
+  "role": "强攻",
+  "desc": "他能理解人类的想法，因此只会去亲近内心端正的训练家。",
+  "color": [
+   192,
+   48,
+   40
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1720,
+   "atk": 965,
+   "def": 525,
+   "spd": 238
+  },
+  "skills": {
+   "basic": "龙爪·路卡利欧",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·路卡利欧"
+  },
+  "art": "/assets/monsters/448.png",
+  "icon": "/assets/icons/448.png"
+ },
+ {
+  "id": "658",
+  "name": "甲贺忍蛙",
+  "nameEn": "greninja",
+  "types": [
+   "水",
+   "恶"
+  ],
+  "faction": "暗影",
+  "rarity": "SR",
+  "role": "敏攻",
+  "desc": "司掌暗影系魂力的灵兽，敏攻定位，在魂域战斗中拥有独特魂技。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1760,
+   "atk": 869,
+   "def": 504,
+   "spd": 302
+  },
+  "skills": {
+   "basic": "暗袭·甲贺忍蛙",
+   "active": "瞬影连击",
+   "ultimate": "武魂真身·甲贺忍蛙"
+  },
+  "art": "/assets/monsters/658.png",
+  "icon": "/assets/icons/658.png"
+ },
+ {
+  "id": "700",
+  "name": "仙子伊布",
+  "nameEn": "sylveon",
+  "types": [
+   "妖精"
+  ],
+  "faction": "星灵",
+  "rarity": "SR",
+  "role": "治疗",
+  "desc": "伽勒尔地区的童话中有着美丽的仙子伊布击退了可怕的龙宝可梦的故事。",
+  "color": [
+   238,
+   153,
+   172
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2220,
+   "atk": 925,
+   "def": 490,
+   "spd": 178
+  },
+  "skills": {
+   "basic": "星芒·仙子伊布",
+   "active": "生命绽放",
+   "ultimate": "武魂真身·仙子伊布"
+  },
+  "art": "/assets/monsters/700.png",
+  "icon": "/assets/icons/700.png"
+ },
+ {
+  "id": "3",
+  "name": "妙蛙花",
+  "nameEn": "venusaur",
+  "types": [
+   "草",
+   "毒"
+  ],
+  "faction": "草",
+  "rarity": "SSR",
+  "role": "治疗",
+  "desc": "花朵散发出的迷人香味能安抚激动的心情，甚至消弭斗争。",
+  "color": [
+   120,
+   200,
+   80
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1920,
+   "atk": 845,
+   "def": 616,
+   "spd": 218
+  },
+  "skills": {
+   "basic": "藤鞭·妙蛙花",
+   "active": "生命绽放",
+   "ultimate": "武魂真身·妙蛙花"
+  },
+  "art": "/assets/monsters/3.png",
+  "icon": "/assets/icons/3.png"
+ },
+ {
+  "id": "6",
+  "name": "喷火龙",
+  "nameEn": "charizard",
+  "types": [
+   "火",
+   "飞行"
+  ],
+  "faction": "火",
+  "rarity": "SSR",
+  "role": "强攻",
+  "desc": "能用翅膀飞到距地面１４００米的高度。会吐出高温火焰。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1880,
+   "atk": 917,
+   "def": 581,
+   "spd": 258
+  },
+  "skills": {
+   "basic": "炎刃·喷火龙",
+   "active": "破军魂技",
+   "ultimate": "炽焰焚天"
+  },
+  "art": "/assets/monsters/6.png",
+  "icon": "/assets/icons/6.png"
+ },
+ {
+  "id": "9",
+  "name": "水箭龟",
+  "nameEn": "blastoise",
+  "types": [
+   "水"
+  ],
+  "faction": "水",
+  "rarity": "SSR",
+  "role": "防御",
+  "desc": "从龟壳上的大炮里放出的喷射水流足以贯穿厚实的铁板。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1900,
+   "atk": 725,
+   "def": 735,
+   "spd": 214
+  },
+  "skills": {
+   "basic": "水炮·水箭龟",
+   "active": "玄甲护体",
+   "ultimate": "重水壁垒"
+  },
+  "art": "/assets/monsters/9.png",
+  "icon": "/assets/icons/9.png"
+ },
+ {
+  "id": "94",
+  "name": "耿鬼",
+  "nameEn": "gengar",
+  "types": [
+   "幽灵",
+   "毒"
+  ],
+  "faction": "暗影",
+  "rarity": "SSR",
+  "role": "控制",
+  "desc": "据说它会为了夺取山中遇难者的生命而从黑暗中出现。",
+  "color": [
+   112,
+   88,
+   152
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1520,
+   "atk": 1085,
+   "def": 455,
+   "spd": 278
+  },
+  "skills": {
+   "basic": "暗袭·耿鬼",
+   "active": "魂力禁锢",
+   "ultimate": "暗夜蚀魂"
+  },
+  "art": "/assets/monsters/94.png",
+  "icon": "/assets/icons/94.png"
+ },
+ {
+  "id": "143",
+  "name": "卡比兽",
+  "nameEn": "snorlax",
+  "types": [
+   "一般"
+  ],
+  "faction": "星灵",
+  "rarity": "SSR",
+  "role": "防御",
+  "desc": "拥有一个结实的胃，即使吃了发霉腐烂的东西，也完全不会吃坏肚子。",
+  "color": [
+   168,
+   168,
+   120
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 3520,
+   "atk": 925,
+   "def": 490,
+   "spd": 118
+  },
+  "skills": {
+   "basic": "星芒·卡比兽",
+   "active": "玄甲护体",
+   "ultimate": "武魂真身·卡比兽"
+  },
+  "art": "/assets/monsters/143.png",
+  "icon": "/assets/icons/143.png"
+ },
+ {
+  "id": "144",
+  "name": "急冻鸟",
+  "nameEn": "articuno",
+  "types": [
+   "冰",
+   "飞行"
+  ],
+  "faction": "冰",
+  "rarity": "SSR",
+  "role": "控制",
+  "desc": "拥有能够自由操纵冰的能力。据说它栖息在永久冻土的雪山。",
+  "color": [
+   152,
+   216,
+   216
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2120,
+   "atk": 805,
+   "def": 735,
+   "spd": 228
+  },
+  "skills": {
+   "basic": "冰棱·急冻鸟",
+   "active": "魂力禁锢",
+   "ultimate": "武魂真身·急冻鸟"
+  },
+  "art": "/assets/monsters/144.png",
+  "icon": "/assets/icons/144.png"
+ },
+ {
+  "id": "145",
+  "name": "闪电鸟",
+  "nameEn": "zapdos",
+  "types": [
+   "电",
+   "飞行"
+  ],
+  "faction": "雷",
+  "rarity": "SSR",
+  "role": "强攻",
+  "desc": "传说的鸟宝可梦。据说只要它一摩擦翅膀，就会立刻发生落雷。",
+  "color": [
+   248,
+   208,
+   48
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2120,
+   "atk": 1045,
+   "def": 630,
+   "spd": 258
+  },
+  "skills": {
+   "basic": "电光·闪电鸟",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·闪电鸟"
+  },
+  "art": "/assets/monsters/145.png",
+  "icon": "/assets/icons/145.png"
+ },
+ {
+  "id": "146",
+  "name": "火焰鸟",
+  "nameEn": "moltres",
+  "types": [
+   "火",
+   "飞行"
+  ],
+  "faction": "火",
+  "rarity": "SSR",
+  "role": "强攻",
+  "desc": "相传它会用燃烧着的美丽翅膀照亮山道，救助在此遇险的人。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2120,
+   "atk": 1045,
+   "def": 665,
+   "spd": 238
+  },
+  "skills": {
+   "basic": "炎刃·火焰鸟",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·火焰鸟"
+  },
+  "art": "/assets/monsters/146.png",
+  "icon": "/assets/icons/146.png"
+ },
+ {
+  "id": "149",
+  "name": "快龙",
+  "nameEn": "dragonite",
+  "types": [
+   "龙",
+   "飞行"
+  ],
+  "faction": "龙武",
+  "rarity": "SSR",
+  "role": "强攻",
+  "desc": "被称为大海的化身。很多船都会把快龙的雕像设置在船头。",
+  "color": [
+   112,
+   56,
+   248
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2140,
+   "atk": 1117,
+   "def": 700,
+   "spd": 218
+  },
+  "skills": {
+   "basic": "龙爪·快龙",
+   "active": "破军魂技",
+   "ultimate": "龙神降临"
+  },
+  "art": "/assets/monsters/149.png",
+  "icon": "/assets/icons/149.png"
+ },
+ {
+  "id": "248",
+  "name": "班基拉斯",
+  "nameEn": "tyranitar",
+  "types": [
+   "岩石",
+   "恶"
+  ],
+  "faction": "暗影",
+  "rarity": "SSR",
+  "role": "强攻",
+  "desc": "当它带着巨大轰鸣声迈开脚步，就连大山都会为之崩裂，周围的地形也会因此改变。",
+  "color": [
+   184,
+   160,
+   56
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2320,
+   "atk": 1117,
+   "def": 805,
+   "spd": 180
+  },
+  "skills": {
+   "basic": "暗袭·班基拉斯",
+   "active": "破军魂技",
+   "ultimate": "崩岩灭世"
+  },
+  "art": "/assets/monsters/248.png",
+  "icon": "/assets/icons/248.png"
+ },
+ {
+  "id": "249",
+  "name": "洛奇亚",
+  "nameEn": "lugia",
+  "types": [
+   "超能力",
+   "飞行"
+  ],
+  "faction": "星灵",
+  "rarity": "SSR",
+  "role": "防御",
+  "desc": "司掌星灵系魂力的灵兽，防御定位，在魂域战斗中拥有独特魂技。",
+  "color": [
+   248,
+   88,
+   136
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2440,
+   "atk": 765,
+   "def": 945,
+   "spd": 278
+  },
+  "skills": {
+   "basic": "星芒·洛奇亚",
+   "active": "玄甲护体",
+   "ultimate": "武魂真身·洛奇亚"
+  },
+  "art": "/assets/monsters/249.png",
+  "icon": "/assets/icons/249.png"
+ },
+ {
+  "id": "250",
+  "name": "凤王",
+  "nameEn": "ho-oh",
+  "types": [
+   "火",
+   "飞行"
+  ],
+  "faction": "火",
+  "rarity": "SSR",
+  "role": "治疗",
+  "desc": "司掌火系魂力的灵兽，治疗定位，在魂域战斗中拥有独特魂技。",
+  "color": [
+   240,
+   128,
+   48
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2440,
+   "atk": 1085,
+   "def": 665,
+   "spd": 238
+  },
+  "skills": {
+   "basic": "炎刃·凤王",
+   "active": "生命绽放",
+   "ultimate": "不死圣焰"
+  },
+  "art": "/assets/monsters/250.png",
+  "icon": "/assets/icons/250.png"
+ },
+ {
+  "id": "373",
+  "name": "暴飞龙",
+  "nameEn": "salamence",
+  "types": [
+   "龙",
+   "飞行"
+  ],
+  "faction": "龙武",
+  "rarity": "SSR",
+  "role": "强攻",
+  "desc": "虽然在空中翱翔能够让它乐在其中，但是一旦被惹怒，就会大闹一番，不可收拾。",
+  "color": [
+   112,
+   56,
+   248
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 2220,
+   "atk": 1125,
+   "def": 595,
+   "spd": 258
+  },
+  "skills": {
+   "basic": "龙爪·暴飞龙",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·暴飞龙"
+  },
+  "art": "/assets/monsters/373.png",
+  "icon": "/assets/icons/373.png"
+ },
+ {
+  "id": "376",
+  "name": "巨金怪",
+  "nameEn": "metagross",
+  "types": [
+   "钢",
+   "超能力"
+  ],
+  "faction": "龙武",
+  "rarity": "SSR",
+  "role": "强攻",
+  "desc": "２只金属怪组合起来的样子。运用堪比超级计算机的头脑打败敌人。",
+  "color": [
+   184,
+   184,
+   208
+  ],
+  "legendary": false,
+  "base": {
+   "hp": 1920,
+   "atk": 1125,
+   "def": 945,
+   "spd": 198
+  },
+  "skills": {
+   "basic": "龙爪·巨金怪",
+   "active": "破军魂技",
+   "ultimate": "武魂真身·巨金怪"
+  },
+  "art": "/assets/monsters/376.png",
+  "icon": "/assets/icons/376.png"
+ },
+ {
+  "id": "150",
+  "name": "超梦",
+  "nameEn": "mewtwo",
+  "types": [
+   "超能力"
+  ],
+  "faction": "星灵",
+  "rarity": "UR",
+  "role": "强攻",
+  "desc": "超梦的基因几乎和梦幻完全一样，但是大小和性格却迥异得让人吃惊。",
+  "color": [
+   248,
+   88,
+   136
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2440,
+   "atk": 1277,
+   "def": 665,
+   "spd": 318
+  },
+  "skills": {
+   "basic": "星芒·超梦",
+   "active": "破军魂技",
+   "ultimate": "念力崩界"
+  },
+  "art": "/assets/monsters/150.png",
+  "icon": "/assets/icons/150.png"
+ },
+ {
+  "id": "382",
+  "name": "盖欧卡",
+  "nameEn": "kyogre",
+  "types": [
+   "水"
+  ],
+  "faction": "水",
+  "rarity": "UR",
+  "role": "强攻",
+  "desc": "司掌水系魂力的灵兽，强攻定位，在魂域战斗中拥有独特魂技。",
+  "color": [
+   104,
+   144,
+   240
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2320,
+   "atk": 1245,
+   "def": 665,
+   "spd": 238
+  },
+  "skills": {
+   "basic": "水炮·盖欧卡",
+   "active": "破军魂技",
+   "ultimate": "大地终焉"
+  },
+  "art": "/assets/monsters/382.png",
+  "icon": "/assets/icons/382.png"
+ },
+ {
+  "id": "383",
+  "name": "固拉多",
+  "nameEn": "groudon",
+  "types": [
+   "地面"
+  ],
+  "faction": "龙武",
+  "rarity": "UR",
+  "role": "强攻",
+  "desc": "司掌龙武系魂力的灵兽，强攻定位，在魂域战斗中拥有独特魂技。",
+  "color": [
+   224,
+   192,
+   104
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2320,
+   "atk": 1245,
+   "def": 1015,
+   "spd": 238
+  },
+  "skills": {
+   "basic": "龙爪·固拉多",
+   "active": "破军魂技",
+   "ultimate": "沧海怒涛"
+  },
+  "art": "/assets/monsters/383.png",
+  "icon": "/assets/icons/383.png"
+ },
+ {
+  "id": "384",
+  "name": "烈空坐",
+  "nameEn": "rayquaza",
+  "types": [
+   "龙",
+   "飞行"
+  ],
+  "faction": "龙武",
+  "rarity": "UR",
+  "role": "强攻",
+  "desc": "司掌龙武系魂力的灵兽，强攻定位，在魂域战斗中拥有独特魂技。",
+  "color": [
+   112,
+   56,
+   248
+  ],
+  "legendary": true,
+  "base": {
+   "hp": 2420,
+   "atk": 1245,
+   "def": 665,
+   "spd": 248
+  },
+  "skills": {
+   "basic": "龙爪·烈空坐",
+   "active": "破军魂技",
+   "ultimate": "苍穹裂斩"
+  },
+  "art": "/assets/monsters/384.png",
+  "icon": "/assets/icons/384.png"
+ }
+]
