@@ -12,7 +12,7 @@ const BUFF_ICON: Record<string, IconName> = {
   atkUp: 'arrowUp', defUp: 'shield', spdUp: 'bolt', armorBreak: 'crack', defDown: 'arrowDown',
 }
 const BUFF_COLOR: Record<string, string> = {
-  stun: '#facc15', burn: '#f87171', poison: '#4ade80', slow: '#67e8f9',
+  stun: '#facc15', burn: '#f87171', poison: 'var(--ok)', slow: '#67e8f9',
   atkUp: '#fb923c', defUp: '#60a5fa', spdUp: '#facc15', armorBreak: '#f87171', defDown: '#a78bfa',
 }
 
@@ -28,7 +28,7 @@ function UnitTile({ u, active, targetable, hit, onSelect, floats }: {
       <span className={`side-badge ${u.side}`}>{u.side === 'enemy' ? '敌' : '我'}</span>
       {u.shield > 0 && <div style={{ position: 'absolute', bottom: 22, right: 3, fontSize: 9, color: '#93c5fd', display: 'flex', alignItems: 'center', gap: 1 }}><Icon name="shield" size={9} />{u.shield}</div>}
       <img className="bimg" src={u.art} alt={u.name} />
-      <div className="bname"><span>{u.name}</span><span style={{ color: '#fbbf24' }}>{u.rarity}</span></div>
+      <div className="bname"><span>{u.name}</span><span style={{ color: 'var(--warn)' }}>{u.rarity}</span></div>
       <div className={`b-bar hp ${hpPct < 35 ? 'low' : ''}`}><div style={{ width: `${hpPct}%` }} /></div>
       <div className="b-bar en"><div style={{ width: `${enPct}%` }} /></div>
       {floats.map(f => <div key={f.seq} className={`float ${f.kind}`}>{f.text}</div>)}
@@ -115,7 +115,7 @@ export function BattleScreen() {
       <div className="battle-top">
         <button className="icon-btn" onClick={closeBattle}><Icon name="close" size={14} /></button>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: 13, fontWeight: 800, color: '#fde68a' }}>{sourceName}</div>
+          <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--hi)' }}>{sourceName}</div>
           <div className="muted">回合 {battle.round} · 出手 {battle.turns}</div>
         </div>
         <div className="row">
@@ -144,7 +144,7 @@ export function BattleScreen() {
         {active && !battle.auto && active.side === 'ally' ? (
           <>
             <div className="between" style={{ marginBottom: 6, fontSize: 11 }}>
-              <span style={{ color: '#fde68a', fontWeight: 700 }}>{active.name} 行动 · 点击敌方选择目标</span>
+              <span style={{ color: 'var(--hi)', fontWeight: 700 }}>{active.name} 行动 · 点击敌方选择目标</span>
               <span className="muted">魂力 {active.energy}/100</span>
             </div>
             <div className="skill-btns">
@@ -168,15 +168,15 @@ export function BattleScreen() {
 
       {result && (
         <div className="modal-mask" style={{ alignItems: 'center', padding: 16 }}>
-          <div className="panel" style={{ width: '100%', padding: 18, borderColor: battle.status === 'victory' ? '#fbbf24' : '#f87171', textAlign: 'center' }}>
-            <div style={{ fontSize: 22, fontWeight: 900, color: battle.status === 'victory' ? '#fde68a' : '#fca5a5' }}>
+          <div className="panel" style={{ width: '100%', padding: 18, borderColor: battle.status === 'victory' ? 'var(--warn)' : '#f87171', textAlign: 'center' }}>
+            <div style={{ fontSize: 22, fontWeight: 900, color: battle.status === 'victory' ? 'var(--hi)' : '#c05050' }}>
               {battle.status === 'victory' ? '战斗胜利' : '战斗失败'}
             </div>
             {battle.status === 'victory' && <div className="star-row" style={{ display: 'flex', justifyContent: 'center', gap: 5, marginTop: 4 }}>
-              {[0, 1, 2].map(i => <Icon key={i} name="star" size={20} style={{ color: i < result.stars ? '#fbbf24' : 'rgba(255,255,255,.2)', fill: i < result.stars ? '#fbbf24' : 'none' }} />)}
+              {[0, 1, 2].map(i => <Icon key={i} name="star" size={20} style={{ color: i < result.stars ? 'var(--warn)' : 'rgba(31,61,52,.2)', fill: i < result.stars ? 'var(--warn)' : 'none' }} />)}
             </div>}
             {result.damage !== undefined && <div className="muted">本次 BOSS 伤害：{result.damage.toLocaleString()}</div>}
-            {result.firstClear && <div className="tag" style={{ color: '#fbbf24', marginTop: 6 }}>首通额外奖励</div>}
+            {result.firstClear && <div className="tag" style={{ color: 'var(--warn)', marginTop: 6 }}>首通额外奖励</div>}
             <div style={{ marginTop: 10, textAlign: 'left' }}>
               <div className="muted">战斗奖励</div>
               <RewardChips rewards={result.rewards} />

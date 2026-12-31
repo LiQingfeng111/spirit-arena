@@ -16,9 +16,9 @@ export const RES_ICON: Record<keyof Resources, IconName> = {
   summonTicket: 'ticket', advancedTicket: 'sparkle', activityCoin: 'medal',
 }
 export const RES_COLOR: Record<keyof Resources, string> = {
-  gold: '#fbbf24', diamond: '#67e8f9', stamina: '#facc15', soulCoin: '#c084fc',
-  expPotion: '#4ade80', ringStone: '#d8b4fe', boneStone: '#93c5fd',
-  summonTicket: '#fbbf24', advancedTicket: '#fb7185', activityCoin: '#fb923c',
+  gold: 'var(--warn)', diamond: '#67e8f9', stamina: '#facc15', soulCoin: '#c084fc',
+  expPotion: 'var(--ok)', ringStone: '#d8b4fe', boneStone: '#93c5fd',
+  summonTicket: 'var(--warn)', advancedTicket: '#fb7185', activityCoin: '#fb923c',
 }
 
 export function ResIcon({ k, size = 13 }: { k: keyof Resources; size?: number }) {
@@ -29,7 +29,7 @@ export function Stars({ n, max = 5 }: { n: number; max?: number }) {
   return (
     <span className="stars" style={{ display: 'inline-flex', gap: 1 }}>
       {Array.from({ length: Math.max(0, max) }, (_, i) => (
-        <Icon key={i} name="star" size={10} style={{ color: i < n ? '#fbbf24' : 'rgba(255,255,255,.22)', fill: i < n ? '#fbbf24' : 'none' }} />
+        <Icon key={i} name="star" size={10} style={{ color: i < n ? 'var(--warn)' : 'rgba(31,61,52,.22)', fill: i < n ? 'var(--warn)' : 'none' }} />
       ))}
     </span>
   )
@@ -54,7 +54,7 @@ export function CreatureCard({ id, owned, onClick, selected, compact }: {
   if (!c) return null
   return (
     <div className={`creature-card rarity-${c.rarity.toLowerCase()}`} onClick={onClick} style={{
-      borderColor: selected ? '#fbbf24' : RARITY_COLOR[c.rarity],
+      borderColor: selected ? 'var(--warn)' : RARITY_COLOR[c.rarity],
       boxShadow: selected ? '0 0 18px rgba(251,191,36,.6)' : `inset 0 0 22px ${RARITY_BG[c.rarity]}`,
       padding: compact ? 4 : 6,
     }}>

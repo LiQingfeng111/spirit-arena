@@ -48,7 +48,7 @@ function Detail({ id, onClose }: { id: string; onClose: () => void }) {
       {!o ? (
         <div className="panel2" style={{ textAlign: 'center' }}>
           <div className="muted">尚未获得此灵兽 · 可通过「召唤」获取，重复获得自动转化为碎片</div>
-          <div style={{ marginTop: 8 }}>当前碎片：<b style={{ color: '#fde68a' }}>0</b> / {starUpShards({ ...makeOwned(id), star: 0 })}</div>
+          <div style={{ marginTop: 8 }}>当前碎片：<b style={{ color: 'var(--hi)' }}>0</b> / {starUpShards({ ...makeOwned(id), star: 0 })}</div>
         </div>
       ) : (
         <>

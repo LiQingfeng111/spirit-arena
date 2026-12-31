@@ -41,7 +41,7 @@ export function FormationScreen() {
         <div className="muted" style={{ marginBottom: 4 }}>前排</div>
         <div className="slot-grid">
           {data.formation.front.map((id, i) => (
-            <div key={'f' + i} className={`slot ${id ? 'filled' : ''}`} style={{ borderColor: selectedSlot?.pos === 'front' && selectedSlot.slot === i ? '#fbbf24' : undefined }} onClick={() => onSlotTap('front', i)}>
+            <div key={'f' + i} className={`slot ${id ? 'filled' : ''}`} style={{ borderColor: selectedSlot?.pos === 'front' && selectedSlot.slot === i ? 'var(--warn)' : undefined }} onClick={() => onSlotTap('front', i)}>
               <span className="pos-tag">前{i + 1}</span>
               {id ? <img src={BY_ID[id].art} alt={BY_ID[id].name} onDoubleClick={() => setInspect(id)} /> : <span className="muted">+</span>}
               {id && <span className="slot-label">{BY_ID[id].name}</span>}
@@ -51,7 +51,7 @@ export function FormationScreen() {
         <div className="muted" style={{ margin: '10px 0 4px' }}>后排</div>
         <div className="slot-grid">
           {data.formation.back.map((id, i) => (
-            <div key={'b' + i} className={`slot ${id ? 'filled' : ''}`} style={{ borderColor: selectedSlot?.pos === 'back' && selectedSlot.slot === i ? '#fbbf24' : undefined }} onClick={() => onSlotTap('back', i)}>
+            <div key={'b' + i} className={`slot ${id ? 'filled' : ''}`} style={{ borderColor: selectedSlot?.pos === 'back' && selectedSlot.slot === i ? 'var(--warn)' : undefined }} onClick={() => onSlotTap('back', i)}>
               <span className="pos-tag">后{i + 1}</span>
               {id ? <img src={BY_ID[id].art} alt={BY_ID[id].name} onDoubleClick={() => setInspect(id)} /> : <span className="muted">+</span>}
               {id && <span className="slot-label">{BY_ID[id].name}</span>}
@@ -62,7 +62,7 @@ export function FormationScreen() {
 
       {bonds.length > 0 && <div className="panel2" style={{ marginTop: 8 }}>
         <b style={{ fontSize: 12 }}>魂力羁绊</b>
-        {bonds.map((b, i) => <div key={i} className="muted" style={{ color: '#fde68a', marginTop: 3 }}>◆ {b}</div>)}
+        {bonds.map((b, i) => <div key={i} className="muted" style={{ color: 'var(--hi)', marginTop: 3 }}>◆ {b}</div>)}
       </div>}
 
       <div className="section-title">灵兽列表 <span className="sub">{selectedSlot ? `点击灵兽放入 ${selectedSlot.pos === 'front' ? '前排' : '后排'} ${selectedSlot.slot + 1}` : '点击站位后选择灵兽'}</span></div>
@@ -85,7 +85,7 @@ export function FormationScreen() {
               }}>
               <img src={c.icon} alt={c.name} style={{ width: 40, height: 36, objectFit: 'contain' }} />
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 12, fontWeight: 700 }}>{c.name} {inTeam && <span className="tag" style={{ color: '#4ade80' }}>上阵</span>}</div>
+                <div style={{ fontSize: 12, fontWeight: 700 }}>{c.name} {inTeam && <span className="tag" style={{ color: 'var(--ok)' }}>上阵</span>}</div>
                 <div className="muted">Lv.{o.level} <Stars n={o.star} max={c.rarity === 'UR' ? 6 : 5} /></div>
               </div>
               <div className="muted" style={{ textAlign: 'right', fontFamily: 'Pixeloid, monospace' }}>{calcStats(o, data.formation).power}</div>

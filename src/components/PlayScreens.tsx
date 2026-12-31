@@ -60,7 +60,7 @@ export function TowerScreen() {
       <div className="panel" style={{ textAlign: 'center', background: 'linear-gradient(160deg,rgba(124,58,237,.28),rgba(15,12,36,.92))' }}>
         <div className="tower-emblem"><Icon name="tower" size={28} /></div>
         <div style={{ fontSize: 12, color: '#ddd6fe' }}>当前挑战</div>
-        <div style={{ fontSize: 30, fontFamily: 'Pixeloid, monospace', color: '#fde68a', margin: '4px 0' }}>{floor <= 50 ? `第 ${floor} 层` : '已登顶'}</div>
+        <div style={{ fontSize: 30, fontFamily: 'Pixeloid, monospace', color: 'var(--hi)', margin: '4px 0' }}>{floor <= 50 ? `第 ${floor} 层` : '已登顶'}</div>
         <div className="muted">推荐等级 Lv.{towerLevel(floor)} · 通关可继续爬塔</div>
         <div className="reward-line" style={{ justifyContent: 'center' }}>
           {Object.entries(towerRewards(floor)).filter(([, v]) => (v ?? 0) > 0).map(([k, v]) => {
@@ -74,7 +74,7 @@ export function TowerScreen() {
       <div className="grid2">
         {[5, 10, 20, 30, 40, 50].map(f => (
           <div className="panel2" key={f} style={{ opacity: data.towerFloor >= f ? 1 : .55 }}>
-            <div className="between"><b style={{ fontSize: 12 }}>第 {f} 层</b><Icon name={data.towerFloor >= f ? 'check' : 'lock'} size={13} style={{ color: data.towerFloor >= f ? '#4ade80' : '#64748b' }} /></div>
+            <div className="between"><b style={{ fontSize: 12 }}>第 {f} 层</b><Icon name={data.towerFloor >= f ? 'check' : 'lock'} size={13} style={{ color: data.towerFloor >= f ? 'var(--ok)' : '#64748b' }} /></div>
             <div className="muted row" style={{ gap: 3 }}>
               {f % 10 === 0 ? <><ResIcon k="diamond" size={10} />100 + UR 碎片×5</> : <><ResIcon k="ringStone" size={10} />魂环石 · <ResIcon k="boneStone" size={10} />魂骨石</>}
             </div>
@@ -103,7 +103,7 @@ export function BossScreen() {
         <div className="row">
           <img src={bossArt} style={{ width: 88, height: 88, objectFit: 'contain' }} alt="" />
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 15, fontWeight: 900, color: '#fde68a' }}>{b.name}</div>
+            <div style={{ fontSize: 15, fontWeight: 900, color: 'var(--hi)' }}>{b.name}</div>
             <div className="muted">Lv.{b.level} · {b.desc}</div>
             <div className="muted" style={{ marginTop: 5 }}>个人最高伤害：<b style={{ color: '#fca5a5' }}>{best.toLocaleString()}</b></div>
           </div>
@@ -137,8 +137,8 @@ export function ArenaScreen() {
     <div>
       <div className="section-title">竞技场 <span className="sub">排名 #{data.arenaRank} · 积分 {data.arenaPoints}</span></div>
       <div className="panel" style={{ textAlign: 'center', background: 'linear-gradient(160deg,rgba(251,191,36,.2),rgba(15,12,36,.92))' }}>
-        <div className="tower-emblem" style={{ color: '#fbbf24' }}><Icon name="trophy" size={28} /></div>
-        <div style={{ fontSize: 18, fontWeight: 800, color: '#fde68a' }}>第 {data.arenaRank} 名</div>
+        <div className="tower-emblem" style={{ color: 'var(--warn)' }}><Icon name="trophy" size={28} /></div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: 'var(--hi)' }}>第 {data.arenaRank} 名</div>
         <div className="muted">今日剩余挑战 {data.arenaAttempts} / 10 · 胜场 {data.arenaWins}</div>
         <div className="panel2" style={{ marginTop: 10, textAlign: 'left' }}>
           <div className="between"><b style={{ fontSize: 12 }}>对手：{opponents[idx]}</b><span className="muted">积分 +30 / 胜</span></div>
@@ -150,7 +150,7 @@ export function ArenaScreen() {
       {ranks.map(([r, k, n]) => (
         <div className="list-row" key={r}>
           <div><b>排名 ≤ {r}</b><div className="muted"><InlineCost k={k} n={n} />{k === 'advancedTicket' ? ' · UR 碎片×20' : ''}</div></div>
-          <span className="tag" style={{ color: data.arenaRank <= r ? '#4ade80' : '#9ca3c9' }}>{data.arenaRank <= r ? '已达成' : '未达成'}</span>
+          <span className="tag" style={{ color: data.arenaRank <= r ? 'var(--ok)' : '#9ca3c9' }}>{data.arenaRank <= r ? '已达成' : '未达成'}</span>
         </div>
       ))}
     </div>
@@ -176,12 +176,12 @@ export function EventsScreen() {
         <div className="between" style={{ marginBottom: 8 }}><b>连续签到 · 已签 {data.signIn.length}/7 天</b><button className="btn sm gold" disabled={data.signIn.length >= 7} onClick={claimSignIn}>立即签到</button></div>
         <div className="grid4">
           {SIGN_IN_REWARDS.map(r => (
-            <div key={r.day} className="panel2" style={{ textAlign: 'center', opacity: data.signIn.includes(r.day) ? .55 : 1, borderColor: r.day === data.signIn.length + 1 ? '#fbbf24' : undefined }}>
+            <div key={r.day} className="panel2" style={{ textAlign: 'center', opacity: data.signIn.includes(r.day) ? .55 : 1, borderColor: r.day === data.signIn.length + 1 ? 'var(--warn)' : undefined }}>
               <div className="muted">第{r.day}天</div>
-              <div style={{ color: data.signIn.includes(r.day) ? '#4ade80' : '#fbbf24', display: 'flex', justifyContent: 'center', margin: '3px 0' }}>
+              <div style={{ color: data.signIn.includes(r.day) ? 'var(--ok)' : 'var(--warn)', display: 'flex', justifyContent: 'center', margin: '3px 0' }}>
                 <Icon name={data.signIn.includes(r.day) ? 'check' : 'gift'} size={18} />
               </div>
-              <div style={{ fontSize: 10, color: '#fde68a', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2 }}><ResIcon k="diamond" size={10} />{r.diamond}</div>
+              <div style={{ fontSize: 10, color: 'var(--hi)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2 }}><ResIcon k="diamond" size={10} />{r.diamond}</div>
             </div>
           ))}
         </div>
@@ -215,7 +215,7 @@ export function EventsScreen() {
       </div>}
       {tab === 'open' && <div>
         <div className="panel" style={{ background: 'linear-gradient(130deg,rgba(147,51,234,.3),rgba(251,191,36,.16))' }}>
-          <div className="row" style={{ color: '#fde68a', fontWeight: 900, fontSize: 17 }}><Icon name="gift" size={20} /> 开服狂欢 · 魂域启程</div>
+          <div className="row" style={{ color: 'var(--hi)', fontWeight: 900, fontSize: 17 }}><Icon name="gift" size={20} /> 开服狂欢 · 魂域启程</div>
           <div className="muted" style={{ margin: '6px 0' }}>登录即领 1200 钻石、10 连召唤券与 3 张高级券；七日目标再送限定 UR 碎片。</div>
           <RewardChips rewards={{ diamond: 1200, summonTicket: 10, advancedTicket: 3 }} />
           <div className="row" style={{ marginTop: 10 }}>
@@ -244,7 +244,7 @@ export function ShopScreen() {
         const enough = data.infiniteCurrency || data.resources[currency] >= item.price
         return (
           <div className="list-row" key={item.id}>
-            <div className="dungeon-icon" style={{ color: RES_LABEL[currency] ? '#fbbf24' : '#fff' }}><Icon name={itemIcon[item.id] || 'bag'} size={19} /></div>
+            <div className="dungeon-icon" style={{ color: RES_LABEL[currency] ? 'var(--warn)' : '#fff' }}><Icon name={itemIcon[item.id] || 'bag'} size={19} /></div>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 12, fontWeight: 700 }}>{item.name} <span className="muted">({bought}/{item.limit})</span></div>
               <div className="muted">{item.desc}</div>
@@ -269,23 +269,29 @@ export function MailScreen() {
       <div className="section-title">系统邮件 <span className="sub">{data.mail.filter(m => !m.read).length} 封未读</span></div>
       {data.mail.map(m => (
         <div className={`panel ${special(m) ? 'bear-mail' : ''}`} key={m.id}
-          style={{ marginBottom: 8, borderColor: special(m) ? 'rgba(244,143,177,.65)' : m.read ? undefined : 'rgba(251,191,36,.45)' }}
+          style={{ marginBottom: 8 }}
           onClick={() => !m.read && read(m.id)}>
           <div className="between">
             <div className="row" style={{ gap: 7 }}>
               {m.avatar && <img className="bear-avatar" src={m.avatar} alt={m.sender || '草莓熊'} />}
               <div>
-                {m.sender && <div style={{ fontSize: 10, color: '#f9a8d4', fontWeight: 800 }}>发件人：{m.sender}</div>}
+                {m.sender && <div style={{ fontSize: 10, color: '#9a6f26', fontWeight: 800 }}>发件人：{m.sender}</div>}
                 <b style={{ fontSize: 13 }}>{m.title}</b>
               </div>
             </div>
-            {!m.read && <span className="tag" style={{ color: '#fbbf24' }}>NEW</span>}
+            {!m.read && <span className="tag" style={{ color: '#9a6f26' }}>NEW</span>}
           </div>
           <div className="muted" style={{ margin: '5px 0', lineHeight: 1.6 }}>{m.body}</div>
-          {special(m) && <div className="bear-infinite-note"><Icon name="sparkle" size={12} /> 领取后解锁「无限货币」：所有消费不再扣除，顶栏显示 ∞</div>}
-          {m.rewards && <RewardChips rewards={m.rewards} />}
-          {m.rewards && <button className={`btn sm ${special(m) ? 'gold' : 'gold'}`} style={{ marginTop: 8 }} disabled={m.claimed} onClick={e => { e.stopPropagation(); claim(m.id) }}>
-            {m.claimed ? (special(m) ? (data.infiniteCurrency ? '无限货币已生效' : '已领取') : '已领取') : special(m) ? '领取草莓熊无限礼袋' : '领取附件'}
+          {special(m) && <div className="bear-infinite-note"><Icon name="sparkle" size={12} /> 领取后解锁「无限补给」：所有消费不再扣除，顶栏显示 ∞</div>}
+          {m.rewards && <div className="attach-line">
+            {Object.entries(m.rewards).filter(([, v]) => (v ?? 0) > 0).map(([k, v], i) => (
+              <span className={`attach-chip c${i % 4}`} key={k}>
+                <ResIcon k={k as keyof Resources} size={10} />{RES_LABEL[k as keyof Resources] || k} ×{v}
+              </span>
+            ))}
+          </div>}
+          {m.rewards && <button className="btn sm gold" style={{ marginTop: 8 }} disabled={m.claimed} onClick={e => { e.stopPropagation(); claim(m.id) }}>
+            {m.claimed ? (special(m) ? (data.infiniteCurrency ? '无限补给已生效' : '已领取') : '已领取') : special(m) ? '领取草莓熊无限补给包' : '领取附件'}
           </button>}
         </div>
       ))}
@@ -317,7 +323,7 @@ export function QuestScreen() {
         {Object.entries(data.stats).map(([k, v]) => (
           <div className="between" key={k} style={{ padding: '3px 0' }}>
             <span className="muted">{{ stages: '主线通关', summons: '累计召唤', upgrades: '强化次数', arena: '竞技挑战', idle: '领取挂机', boss: 'BOSS 挑战', tower: '魂塔层数', wins: '战斗胜利' }[k] || k}</span>
-            <b style={{ fontFamily: 'Pixeloid, monospace', color: '#fde68a' }}>{v}</b>
+            <b style={{ fontFamily: 'Pixeloid, monospace', color: 'var(--hi)' }}>{v}</b>
           </div>
         ))}
       </div>

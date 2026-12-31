@@ -117,6 +117,7 @@ interface GameStore {
   claimBossReward: (bossId: string, tier: number) => void
   toggleTestMode: () => void
   toggleInfiniteCurrency: () => void
+  refillStamina: () => void
   resetSave: () => void
   setSetting: (k: 'bgm' | 'sfx', v: boolean) => void
   setBgmPlaying: (v: boolean) => void
@@ -509,8 +510,12 @@ export const useGame = create<GameStore>((set, get) => {
       }
     },
     toggleInfiniteCurrency: () => update(d => {
-      set({ toast: d.infiniteCurrency ? '已关闭无限货币' : '草莓熊祝福生效：所有货币无限使用！' })
+      set({ toast: d.infiniteCurrency ? '已关闭无限补给，回到真实节奏' : '草莓熊祝福生效：所有货币无限使用！' })
       return { ...d, infiniteCurrency: !d.infiniteCurrency }
+    }),
+    refillStamina: () => update(d => {
+      set({ toast: '活力已补满！' })
+      return { ...d, resources: { ...d.resources, stamina: Math.max(d.resources.stamina, 9999) } }
     }),
     resetSave: () => {
       const n = freshSave()

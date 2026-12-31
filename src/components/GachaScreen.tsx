@@ -31,14 +31,14 @@ export function GachaScreen() {
         <div className="glow" />
         <img className="feature" src={pool === 'advanced' ? up.art : BY_ID['150'].art} alt="" />
         <div style={{ position: 'absolute', bottom: 10, left: 12, zIndex: 3 }}>
-          <div style={{ fontSize: 15, fontWeight: 900, color: '#fde68a' }}>{pool === 'advanced' ? UP_BANNER.feature : '常驻魂契 · 全灵兽'}</div>
+          <div style={{ fontSize: 15, fontWeight: 900, color: 'var(--hi)' }}>{pool === 'advanced' ? UP_BANNER.feature : '常驻魂契 · 全灵兽'}</div>
           <div className="muted">{pool === 'advanced' ? `限定 UR「${up.name}」概率提升` : '所有 R / SR / SSR / UR 灵兽均可召唤'}</div>
         </div>
       </div>
       <div className="panel">
         <div className="between">
           <div>
-            <div style={{ fontWeight: 700, fontSize: 13 }}>保底进度 <b style={{ color: '#fde68a' }}>{data.pity[pool]} / 50</b></div>
+            <div style={{ fontWeight: 700, fontSize: 13 }}>保底进度 <b style={{ color: 'var(--hi)' }}>{data.pity[pool]} / 50</b></div>
             <div className="muted">十连必出 SR 以上 · 重复获得转化为碎片</div>
           </div>
           <span className="chip">{pool === 'advanced' ? 'UR 3.6% / SSR 9%' : 'UR 0.5% / SSR 3.5%'}</span>
@@ -46,7 +46,7 @@ export function GachaScreen() {
         <div className="progress-track"><div className="progress-fill" style={{ width: `${Math.min(100, data.pity[pool] / 50 * 100)}%` }} /></div>
         <div className="grid2" style={{ marginTop: 10 }}>
           <button className="btn" disabled={!data.infiniteCurrency && data.resources.diamond < price && data.resources[ticketKey] < 1} onClick={() => doSummon(1)}>
-            召唤 1 次<div className="muted row" style={{ justifyContent: 'center', color: '#e9d5ff', marginTop: 2 }}>{data.infiniteCurrency ? '∞ 无限免费' : data.resources[ticketKey] > 0 ? <><ResIcon k={ticketKey} size={11} />×1（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price}</>}</div>
+            召唤 1 次<div className="muted row" style={{ justifyContent: 'center', color: '#f5e9cd', marginTop: 2 }}>{data.infiniteCurrency ? '∞ 无限免费' : data.resources[ticketKey] > 0 ? <><ResIcon k={ticketKey} size={11} />×1（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price}</>}</div>
           </button>
           <button className="btn gold" disabled={!data.infiniteCurrency && data.resources.diamond < price * 10 && data.resources[ticketKey] < 10} onClick={() => doSummon(10)}>
             十连召唤<div className="muted row" style={{ justifyContent: 'center', color: '#78350f', marginTop: 2 }}>{data.infiniteCurrency ? '∞ 无限免费' : data.resources[ticketKey] >= 10 ? <><ResIcon k={ticketKey} size={11} />×10（{data.resources[ticketKey]}）</> : <><ResIcon k="diamond" size={11} />{price * 10}</>}</div>
@@ -67,7 +67,7 @@ export function GachaScreen() {
               <RarityTag rarity={BY_ID[r.id].rarity} />
               <img src={BY_ID[r.id].art} alt="" />
               <div style={{ fontSize: 12, fontWeight: 700 }}>{BY_ID[r.id].name}</div>
-              <div className="muted row" style={{ justifyContent: 'center', gap: 2 }}>{r.isNew ? <><Icon name="sparkle" size={10} style={{ color: '#fbbf24' }} />新获得</> : `碎片 +${r.shards}`}</div>
+              <div className="muted row" style={{ justifyContent: 'center', gap: 2 }}>{r.isNew ? <><Icon name="sparkle" size={10} style={{ color: 'var(--warn)' }} />新获得</> : `碎片 +${r.shards}`}</div>
             </div>
           ))}
         </div>
